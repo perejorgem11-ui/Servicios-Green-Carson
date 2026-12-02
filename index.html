@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servicios Green Carson</title>
+<meta name="theme-color" content="#0b3a7e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Green Carson">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+  :root { --fondo: #0b3a7e; --texto: #ffffff; --suave: #c9d6ee; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: linear-gradient(#144e9c, #08316d); color: var(--texto);
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+    padding: 0 16px; box-sizing: border-box; text-align: center;
+  }
+  img { width: 160px; height: 160px; border-radius: 36px; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+  h1 { font-size: 24px; margin: 0; }
+  p { margin: 0; color: var(--suave); font-size: 17px; }
+  a.btn {
+    display: inline-block; margin-top: 8px; padding: 16px 28px; border-radius: 14px;
+    background: #fff; color: #0b3a7e; font-weight: 800; font-size: 19px; text-decoration: none;
+  }
+</style>
+</head>
+<body>
+  <img src="icon-512.png" alt="Logo de Green Carson">
+  <h1>Servicios Green Carson</h1>
+  <p id="msg">Abriendo la app…</p>
+  <a class="btn" id="abrir" href="#">Abrir la app</a>
+<script>
+  // Liga de la app (Apps Script → Implementar → Administrar implementaciones → URL de la app web).
+  var APP = 'https://script.google.com/macros/s/AKfycbySSER9ZXiwioTeffFx7llM6aEj3qr7RlQ4H5bIrP7tlNfhhq1g-G2Mfr2kW0ADfXPW/exec';
+  document.getElementById('abrir').href = APP;
+  setTimeout(function () { location.replace(APP); }, 400);
+  setTimeout(function () { document.getElementById('msg').textContent = '¿No se abrió? Toca el botón.'; }, 4000);
+</script>
+</body>
+</html>
