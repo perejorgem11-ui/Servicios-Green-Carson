@@ -1,45 +1,1568 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Servicios Green Carson</title>
-<meta name="theme-color" content="#0b3a7e">
+<meta name="theme-color" content="#023e7d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Green Carson">
 <meta name="mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  :root { --fondo: #0b3a7e; --texto: #ffffff; --suave: #c9d6ee; }
-  html, body { height: 100%; margin: 0; }
-  body {
-    background: linear-gradient(#144e9c, #08316d); color: var(--texto);
-    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
-    padding: 0 16px; box-sizing: border-box; text-align: center;
-  }
-  img { width: 160px; height: 160px; border-radius: 36px; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
-  h1 { font-size: 24px; margin: 0; }
-  p { margin: 0; color: var(--suave); font-size: 17px; }
-  a.btn {
-    display: inline-block; margin-top: 8px; padding: 16px 28px; border-radius: 14px;
-    background: #fff; color: #0b3a7e; font-weight: 800; font-size: 19px; text-decoration: none;
-  }
+:root{--bg:#f4f2ee;--card:#fff;--ink:#1d2329;--soft:#5b646d;--line:#d9d5cd;--acc:#023e7d;--sec:#5c677d;--ok:#1f7a3a;--okbg:#e7f4ea;--bad:#b42318;--badbg:#fdecea}
+@media(prefers-color-scheme:dark){:root{--bg:#15181b;--card:#1f2327;--ink:#eef0f2;--soft:#a7b0b8;--line:#343a40;--ok:#5cc77d;--okbg:#1d3324;--bad:#ff8a7a;--badbg:#3a2220}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:14px 16px 130px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.logo{height:46px;width:auto;max-width:190px;object-fit:contain;border-radius:8px;flex:none;background:#fff}
+h1{font-size:22px;line-height:1.1;margin:0}
+h2{font-size:24px;line-height:1.15;margin:0 0 12px}
+.status{font-size:14px;color:var(--soft);margin:2px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.lbl{display:block;font-weight:700;font-size:19px;margin:18px 0 8px}
+.first{margin-top:0}
+.hint{font-weight:400;color:var(--soft);font-size:15px}
+input,textarea{width:100%;font:inherit;font-size:19px;min-height:56px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+textarea{min-height:90px}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{font-weight:700;font-size:20px;min-height:60px;width:100%;border:0;border-radius:14px;background:var(--acc);color:#fff;padding:0 16px}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.btn.small{font-size:16px;min-height:46px;width:auto}
+.btn:disabled{opacity:.6}
+.stack{display:grid;gap:10px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:62px;padding:10px 16px;border:2px solid var(--line);border-radius:14px;background:var(--card);font-size:20px;font-weight:700}
+.opt small{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+.opt .ic{font-size:26px;width:34px;text-align:center;flex:none}
+.opt[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:#fff}
+.opt[aria-pressed=true] small{color:#fff}
+.opt.otro{border-style:dashed;font-weight:400}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid2 .opt{font-size:17px;padding:10px 8px;gap:6px;overflow-wrap:anywhere}
+.grid2 .opt .ic{font-size:22px;width:26px}
+.big2 .opt{flex-direction:column;justify-content:center;text-align:center;min-height:96px;gap:4px}
+.opt.si[aria-pressed=true]{background:var(--ok);border-color:var(--ok)}
+.opt.no[aria-pressed=true]{background:var(--bad);border-color:var(--bad)}
+.steps{font-size:15px;color:var(--soft);margin:0 0 6px}
+.turno{display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--sec);color:#fff;border-radius:14px;padding:10px 12px 10px 16px;margin-bottom:12px}
+.turno b{display:block;font-size:18px;line-height:1.2}
+.turno span{font-size:15px;opacity:.9}
+.turno button{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:10px;min-height:44px;padding:0 12px;font-size:15px;font-weight:700;flex:none}
+.prog{margin:0 0 12px}
+.prog .num{font-size:28px;font-weight:700;line-height:1.1}
+.prog .num small{font-size:17px;font-weight:400;color:var(--soft)}
+.barra{height:14px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
+.barra i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .3s}
+.cli{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:66px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);font-size:19px;font-weight:700;margin-bottom:10px}
+.cli .ic{flex:none;width:32px;height:32px;border-radius:50%;border:3px solid var(--line)}
+.cli.hecho{background:var(--okbg);border-color:transparent;color:var(--soft);font-weight:400}
+.cli.hecho .ic{border:0;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
+.cli.hecho .ic::after{content:"✓"}
+.cli .nro{flex:none;min-width:30px;height:30px;border-radius:8px;background:var(--sec);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.cli.hecho .nro{background:var(--line);color:var(--soft)}
+.sep{font-size:15px;color:var(--soft);font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:18px 0 8px}
+.cliente-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cliente-top .back{flex:none;min-height:48px;min-width:48px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-size:22px;font-weight:700}
+.cliente-top h2{margin:0;font-size:23px}
+.cli small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.apoyo-tag{margin:-4px 0 10px;padding:8px 12px;border-radius:10px;background:#e7efff;color:#0b3a8c;font-weight:700;font-size:16px}
+.cli.susp{background:#f4f4f5;border-color:#f3c2c2;color:#8a8f96}
+.cli.susp small{color:#b42318;font-weight:700}
+.cli .stop{flex:none;width:32px;text-align:center;font-size:24px}
+.ro-tag{margin:-4px 0 10px;padding:8px 12px;border-radius:10px;background:#fff4d6;color:#7a4b00;font-weight:700;font-size:16px}
+.cli.ro{border-color:#e0a800}
+.cli.ro .nro{background:#b07d00}
+.cli .atr{color:#b42318;font-weight:700}
+.alerta.ro{background:#1a56db;box-shadow:0 4px 14px rgba(26,86,219,.35)}
+.alerta.ro button{color:#1a56db}
+.susp-tag{margin:-4px 0 10px;padding:8px 12px;border-radius:10px;background:#fde2e1;color:#9b1c1c;font-weight:700;font-size:16px}
+.susp-box{text-align:center;padding:18px 6px}
+.susp-box .grande{font-size:72px;line-height:1}
+.susp-box h2{margin:10px 0 4px;font-size:24px}
+.susp-box .rojo{display:inline-block;margin:8px 0;padding:8px 16px;border-radius:12px;background:#b42318;color:#fff;font-size:22px;font-weight:800}
+.susp-box p{font-size:18px;margin:8px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:18px;min-height:54px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.stepper{display:grid;grid-template-columns:72px 1fr 72px;gap:10px;align-items:center}
+.stepper button{min-height:72px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-size:36px;font-weight:700;line-height:1}
+.stepper input{text-align:center;font-size:34px;font-weight:700;min-height:72px}
+.tams{display:grid;gap:10px}
+.tam{display:grid;grid-template-columns:1fr 52px 46px 52px;gap:6px;align-items:center;padding:8px 10px;border:2px solid var(--line);border-radius:14px;background:var(--card)}
+.tam.on{border-color:var(--ok);background:var(--okbg)}
+.tam b{display:block;font-size:22px;line-height:1.1}
+.tam small{display:block;font-size:14px;color:var(--soft)}
+.tam button{min-height:56px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-size:30px;font-weight:700;line-height:1}
+.tam output{text-align:center;font-size:28px;font-weight:700}
+.vol{font-size:18px;font-weight:700;margin:10px 0 0;color:var(--ok)}
+.lnks{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px}
+.lnk{border:0;background:none;color:var(--acc);font-size:16px;font-weight:700;padding:8px 0;text-decoration:underline}
+.foto{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;border:2px dashed var(--line);border-radius:14px;background:var(--bg);font-size:19px;font-weight:700;cursor:pointer;margin-top:18px}
+.foto.ok{border-style:solid;border-color:var(--ok);color:var(--ok)}
+#prev,#prevD{display:none;width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-top:10px}
+.foto small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
+.foto.ok small{color:var(--ok)}
+.foto{flex-direction:column;gap:2px;text-align:center;padding:8px}
+.gps{font-size:14px;color:var(--soft);margin-top:8px}
+details{margin-top:14px;border:2px solid var(--line);border-radius:14px;background:var(--bg)}
+summary{list-style:none;cursor:pointer;min-height:58px;display:flex;align-items:center;padding:0 16px;font-size:18px;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"＋";margin-right:10px;color:var(--acc)}
+details[open] summary::before{content:"－"}
+details .in{padding:0 14px 14px}
+.firma{position:relative;height:180px;margin-top:10px;border:2px dashed var(--line);border-radius:12px;background:#fff;touch-action:none;overflow:hidden}
+.firma canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.firma span{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#9aa1a8;pointer-events:none}
+.firma.ok{border-style:solid;border-color:var(--ok)}
+.err{color:var(--bad);font-size:17px;font-weight:700;margin:12px 0 0}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px 16px;background:linear-gradient(transparent,var(--bg) 28%)}
+.bar .btn{max-width:528px;display:block;margin:0 auto;min-height:64px;font-size:21px}
+.done{text-align:center;padding:30px 18px}
+.done h2{font-size:30px;margin:12px 0 4px}
+.done p{color:var(--soft);margin:0 0 20px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.tab{font-weight:700;min-height:54px;border-radius:12px;border:2px solid var(--line);background:var(--card)}
+.tab[aria-selected=true]{background:var(--sec);color:#fff;border-color:var(--sec)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.sum b{display:block;font-size:clamp(22px,7vw,30px);line-height:1.1}
+.sum span{font-size:13px;color:var(--soft)}
+.item{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--ok);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.item.no{border-left-color:var(--bad)}
+.item h3{font-size:18px;margin:0 0 2px}
+.meta{font-size:14px;color:var(--soft)}
+.empty{text-align:center;color:var(--soft);padding:26px 10px}
+.pend{background:#fff1e6;color:#3a2516;border:2px solid #e8590c;border-radius:12px;padding:12px;margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:17px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.alerta{display:grid;gap:10px;background:var(--bad);color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:12px;box-shadow:0 4px 14px rgba(180,35,24,.35)}
+.alerta b{font-size:19px;line-height:1.2}
+.alerta p{margin:0;font-size:17px;line-height:1.35}
+.alerta small{opacity:.85;font-size:14px}
+.alerta button{justify-self:start;background:#fff;color:var(--bad);border:0;border-radius:12px;min-height:52px;padding:0 22px;font-size:18px;font-weight:700}
+@media (prefers-reduced-motion:no-preference){.alerta{animation:latido 1.2s ease-in-out 3}}
+@keyframes latido{50%{transform:scale(1.02)}}
+.mapa{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:14px;background:var(--card);border:2px solid var(--acc);color:var(--acc);font-weight:700;font-size:19px;text-decoration:none;margin:0 0 12px}
+.cam{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column}
+.cam video{flex:1;width:100%;min-height:0;object-fit:contain;background:#000}
+.cam .camTop{color:#fff;text-align:center;font-size:18px;font-weight:700;padding:12px 16px}
+.cam .camMsg{color:#fff;text-align:center;font-size:18px;padding:0 20px 8px}
+.cam .camBar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
+.cam .camBar button{min-height:52px;border:0;border-radius:12px;background:rgba(255,255,255,.18);color:#fff;font-size:17px;font-weight:700;padding:0 12px}
+.cam .disparo{width:84px;height:84px;min-height:84px!important;border-radius:50%!important;background:#fff!important;border:6px solid rgba(255,255,255,.45)!important;padding:0!important}
+.cam .disparo:disabled{opacity:.35}
+.cam .camAlt{display:block;text-align:center;color:#fff;text-decoration:underline;font-size:17px;padding:4px 16px 14px;cursor:pointer}
+.cam .camAlt.grande{margin:0 16px 14px;padding:16px;border-radius:14px;background:#fff;color:#023e7d;text-decoration:none;font-weight:800;font-size:19px}
+.instalar{display:flex;align-items:center;gap:12px;justify-content:space-between;background:#e7efff;color:#0b3a8c;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-weight:700}
+.instalar .btn{width:auto;min-height:50px;font-size:18px;flex:none}
+.version{text-align:center;color:var(--soft);font-size:13px}
+.hide{display:none!important}
+a{color:var(--acc)}
 </style>
 </head>
 <body>
-  <img src="icon-512.png" alt="Logo de Green Carson">
-  <h1>Servicios Green Carson</h1>
-  <p id="msg">Abriendo la app…</p>
-  <a class="btn" id="abrir" href="#">Abrir la app</a>
+<div class="wrap">
+  <header>
+    <img class="logo" src="logo.png" alt="">
+    <div><h1>Servicios Green Carson</h1><p class="status" id="status">Cargando…</p></div>
+  </header>
+  <div id="instalarBox" class="instalar hide"><span>📲 Instala la app en este teléfono</span><button class="btn" id="instalarBtn" type="button">Instalar</button></div>
+
+  <!-- PIN -->
+  <section id="vPin" class="card hide">
+    <span class="lbl first">Tu PIN</span>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="Tu número de 4 cifras" aria-label="Tu PIN">
+    <p class="hint" style="margin:8px 0 0">Ayudante: usa el PIN de tu chofer.</p>
+    <p class="err" id="pinErr"></p>
+    <button class="btn" id="pinOk" type="button" style="margin-top:12px">Entrar</button>
+  </section>
+
+  <div id="memAviso" class="alerta hide" role="alert"><b>⚠ Este teléfono no está guardando los datos de la app</b><p>Lo que no se ha enviado se puede perder. Revisa que el teléfono tenga espacio libre y avisa a la oficina.</p></div>
+  <div id="app" class="hide">
+    <div id="alerta" class="alerta hide" role="alert" aria-live="assertive">
+      <b id="alertaTit">⚠ Aviso de la oficina</b>
+      <p id="alertaTxt"></p>
+      <small id="alertaHora"></small>
+      <button type="button" id="alertaOk">Enterado</button>
+    </div>
+    <div id="roAviso" class="alerta ro hide" role="alert" aria-live="assertive">
+      <b>🔔 Cambios en tu Roll Off</b>
+      <p id="roAvTxt"></p>
+      <button type="button" id="roAvOk">Enterado</button>
+    </div>
+    <!-- Inicio de turno -->
+    <section id="vTurno" class="hide">
+      <div id="confirmaBox" class="card hide">
+        <h2>¿Hoy trabajas igual?</h2>
+        <div class="opts" style="margin-bottom:14px">
+          <div class="opt" style="cursor:default"><span class="ic">👷</span><span id="cOp"></span></div>
+          <div class="opt" style="cursor:default"><span class="ic">🚛</span><span id="cUn"></span></div>
+          <div class="opt" style="cursor:default"><span class="ic">🗺️</span><span id="cRu"></span></div>
+        </div>
+        <div class="stack">
+          <button class="btn" id="mismoTurno" type="button">Sí, empezar</button>
+          <button class="btn alt" id="cambiarTurno" type="button">No, cambiar</button>
+        </div>
+      </div>
+      <div id="pasoBox" class="card hide">
+        <p class="steps" id="pasoNum"></p>
+        <h2 id="pasoTit"></h2>
+        <input id="pasoBuscar" type="search" placeholder="Buscar…" class="hide" style="margin-bottom:10px" aria-label="Buscar">
+        <div class="opts" id="pasoOpts"></div>
+        <div id="pasoOtroBox" class="hide" style="margin-top:10px">
+          <input id="pasoOtro" placeholder="Escribe aquí" aria-label="Escribir otro">
+          <button class="btn" id="pasoOtroOk" type="button" style="margin-top:10px">Continuar</button>
+        </div>
+        <button class="btn alt hide" id="pasoAtras" type="button" style="margin-top:14px">← Atrás</button>
+      </div>
+    </section>
+
+    <!-- Turno actual (arriba en todas las pantallas de trabajo) -->
+    <div class="turno hide" id="turnoBar">
+      <div><b id="tOp"></b><span id="tUnRu"></span></div>
+      <div style="display:flex;gap:8px;flex:none">
+        <button type="button" id="tCambiar">Cambiar</button>
+        <button type="button" id="tSalir" aria-label="Salir y escribir otro PIN">Salir</button>
+      </div>
+    </div>
+
+    <div class="tabs hide" id="tabs">
+      <button class="tab" id="tLista" aria-selected="true" type="button">Mi lista de hoy</button>
+      <button class="tab" id="tReg" aria-selected="false" type="button">Registros</button>
+    </div>
+
+    <!-- Lista de hoy -->
+    <section id="vLista" class="hide">
+      <div id="roBox" class="hide"></div>
+      <div class="card prog" id="progBox">
+        <div class="num" id="progNum"></div>
+        <div class="barra"><i id="progBar" style="width:0"></i></div>
+      </div>
+      <input id="buscar" type="search" placeholder="Buscar cliente" class="hide" style="margin-bottom:12px" aria-label="Buscar cliente">
+      <div id="lista"></div>
+      <div id="otrosBox"></div>
+      <button class="cli" id="apoyoBtn" type="button" style="border-style:dashed"><span style="font-size:22px">🤝</span>Apoyo a otra ruta</button>
+      <button class="cli" id="otroCliente" type="button" style="border-style:dashed;font-weight:400"><span style="font-size:22px">✏️</span>Otro cliente (no está en la lista)</button>
+    </section>
+
+    <!-- Apoyo a otra ruta (v5.7) -->
+    <section id="vApoyo" class="hide">
+      <div class="cliente-top">
+        <button class="back" id="apVolver" type="button" aria-label="Volver">←</button>
+        <h2 id="apTit">Apoyo a otra ruta</h2>
+      </div>
+      <input id="apBuscar" type="search" placeholder="🔍 Busca el cliente por nombre" style="margin-bottom:12px" aria-label="Buscar cliente de cualquier ruta">
+      <div id="apLista"></div>
+    </section>
+
+    <!-- Cliente suspendido (v5.8) -->
+    <section id="vSusp" class="hide">
+      <div class="susp-box">
+        <div class="grande">⛔</div>
+        <h2 id="suNombre"></h2>
+        <div class="rojo">CLIENTE SUSPENDIDO</div>
+        <p id="suHasta" style="color:var(--soft)"></p>
+        <p><b>No le des servicio.</b><br>Si el cliente te lo pide, llama a la oficina.</p>
+        <button class="btn" id="suVolver" type="button" style="margin-top:14px">← Regresar a la lista</button>
+        <button class="btn alt" id="suAutorizado" type="button" style="margin-top:22px;font-size:16px">La oficina me autorizó</button>
+      </div>
+    </section>
+
+    <!-- Registrar servicio -->
+    <section id="vForm" class="hide">
+      <div class="cliente-top">
+        <button class="back" id="volver" type="button" aria-label="Volver a la lista">←</button>
+        <h2 id="fCliente"></h2>
+      </div>
+      <div id="apoyoTag" class="apoyo-tag hide"></div>
+      <div id="roTag" class="ro-tag hide"></div>
+      <div id="suspTag" class="susp-tag hide">⛔ Cliente suspendido · solo con autorización de la oficina</div>
+      <a id="comoLlegar" class="mapa hide" target="_blank" rel="noopener">📍 Cómo llegar</a>
+      <div class="card">
+        <div id="fueraBox" class="hide">
+          <span class="lbl first">Nombre del cliente</span>
+          <input id="clienteTxt" placeholder="Escribe el nombre" aria-label="Nombre del cliente">
+        </div>
+
+        <div id="tservBox" class="hide">
+          <span class="lbl" id="lblTserv">¿Por qué lo atiendes hoy?</span>
+          <div class="grid2 big2" data-g="tserv">
+            <button type="button" class="opt" data-v="Extra" aria-pressed="false"><span class="ic">➕</span>Extra<small>Lo pidió el cliente</small></button>
+            <button type="button" class="opt" data-v="Recuperado" aria-pressed="false"><span class="ic">🔁</span>Recuperado<small>No se pudo en su día</small></button>
+          </div>
+          <div id="recBox" class="hide">
+            <span class="lbl">¿Qué día se recupera?</span>
+            <div class="chips" data-g="recup" id="recChips"></div>
+          </div>
+        </div>
+
+        <span class="lbl" id="lblEstado">¿Se recolectó?</span>
+        <div class="grid2 big2" data-g="estado">
+          <button type="button" class="opt si" data-v="Recolectado" aria-pressed="false"><span class="ic">✅</span>Sí</button>
+          <button type="button" class="opt no" data-v="No recolectado" aria-pressed="false"><span class="ic">✖️</span>No se pudo</button>
+        </div>
+
+        <div id="siBox" class="hide">
+          <span class="lbl">¿Qué basura?</span>
+          <div class="grid2" data-g="tipo">
+            <button type="button" class="opt" data-v="Orgánico" aria-pressed="false"><span class="ic">🍌</span>Orgánico</button>
+            <button type="button" class="opt" data-v="Inorgánico" aria-pressed="false"><span class="ic">🗑️</span>Inorgánico</button>
+            <button type="button" class="opt" data-v="Reciclable" aria-pressed="false"><span class="ic">♻️</span>Reciclable</button>
+            <button type="button" class="opt" data-v="Peligroso" aria-pressed="false"><span class="ic">☣️</span>Peligroso</button>
+            <button type="button" class="opt" data-v="Aceite" aria-pressed="false"><span class="ic">🛢️</span>Aceite</button>
+            <button type="button" class="opt" data-v="Lodos" aria-pressed="false"><span class="ic">🟤</span>Lodos</button>
+            <button type="button" class="opt" data-v="Desazolve" aria-pressed="false"><span class="ic">🚰</span>Desazolve</button>
+          </div>
+          <span class="lbl">¿Cuánto?</span>
+          <div class="chips" data-g="medida" id="medBox" style="margin-bottom:12px">
+            <button type="button" class="chip" data-v="Contenedores" aria-pressed="false">Contenedores</button>
+            <button type="button" class="chip" data-v="Tolva" aria-pressed="false">Tolva</button>
+            <button type="button" class="chip" data-v="Tambos" aria-pressed="false">Tambos</button>
+            <button type="button" class="chip" data-v="Cartuchos" aria-pressed="false">Cartucho</button>
+            <button type="button" class="chip" data-v="Cisternas" aria-pressed="false">Cisterna</button>
+            <button type="button" class="chip" data-v="Bolsas" aria-pressed="false">Bolsas</button>
+            <button type="button" class="chip" data-v="Viajes" aria-pressed="false">Viajes</button>
+            <button type="button" class="chip" data-v="kg" aria-pressed="false">Kilos</button>
+            <button type="button" class="chip" data-v="m³" aria-pressed="false">Metros cúbicos</button>
+          </div>
+          <div id="tamBox" class="hide">
+            <button type="button" class="btn alt" id="todos" style="margin-bottom:12px"></button>
+            <div id="tamList" class="tams"></div>
+            <p class="vol" id="volTxt"></p>
+            <div class="lnks">
+              <button type="button" class="lnk" id="otroTam">＋ Otro tamaño</button>
+              <button type="button" class="lnk" id="aGen">Medir en bolsas, kilos o viajes</button>
+            </div>
+          </div>
+          <div id="genBox">
+            <div class="stepper">
+              <button type="button" id="menos" aria-label="Menos">−</button>
+              <input id="cantidad" type="number" inputmode="decimal" min="0" step="any" value="0" aria-label="Cantidad">
+              <button type="button" id="mas" aria-label="Más">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="noBox" class="hide">
+          <span class="lbl">¿Por qué no?</span>
+          <div class="opts" data-g="motivo">
+            <button type="button" class="opt" data-v="Cerrado / sin acceso" aria-pressed="false"><span class="ic">🔒</span>Cerrado / no me abrieron</button>
+            <button type="button" class="opt" data-v="Sin residuos" aria-pressed="false"><span class="ic">📭</span>No había basura</button>
+            <button type="button" class="opt" data-v="Residuo no permitido" aria-pressed="false"><span class="ic">🚫</span>Basura que no se lleva</button>
+            <button type="button" class="opt" data-v="Falla de unidad" aria-pressed="false"><span class="ic">🔧</span>Falla del camión</button>
+            <button type="button" class="opt" data-v="Otro" aria-pressed="false"><span class="ic">💬</span>Otro motivo</button>
+          </div>
+        </div>
+
+        <label class="foto" id="fotoBtn" for="foto">📷 Tomar foto</label>
+        <input id="foto" type="file" accept="image/*" capture="environment" class="hide">
+        <img id="prev" alt="Foto de antes">
+        <div id="fotoDBox" class="hide">
+          <label class="foto" id="fotoDBtn" for="fotoD">📷 Foto DESPUÉS</label>
+          <input id="fotoD" type="file" accept="image/*" capture="environment" class="hide">
+          <img id="prevD" alt="Foto de después">
+        </div>
+        <p class="gps" id="gpsTxt">📍 Buscando ubicación…</p>
+
+        <details id="firmaDet">
+          <summary>Firma de quien recibe <span class="hint" id="firmaReq" style="margin-left:6px"></span></summary>
+          <div class="in">
+            <input id="recibio" placeholder="Nombre de quien recibe" aria-label="Nombre de quien recibe">
+            <div class="firma" id="firmaBox"><canvas id="firma"></canvas><span id="firmaHint">Firme aquí con el dedo</span></div>
+            <p style="margin:8px 0 0"><button class="btn small alt" id="borrarFirma" type="button">Borrar firma</button></p>
+          </div>
+        </details>
+        <details id="obsDet">
+          <summary>Nota para la oficina <span class="hint" id="obsReq" style="margin-left:6px"></span></summary>
+          <div class="in">
+            <div class="chips" id="sinFirma" style="margin-bottom:10px">
+              <button class="chip" type="button" data-nota="No salió nadie a recibir">🚪 No salió nadie</button>
+              <button class="chip" type="button" data-nota="Nadie quiso firmar">✋ No quiso firmar</button>
+            </div>
+            <textarea id="obs" placeholder="Algo que la oficina deba saber" aria-label="Nota para la oficina"></textarea>
+          </div>
+        </details>
+        <p class="err" id="ferr" role="alert"></p>
+      </div>
+    </section>
+
+    <!-- Guardado -->
+    <section id="vDone" class="hide">
+      <div class="card done">
+        <svg width="96" height="96" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#1f7a3a"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h2>¡Guardado!</h2>
+        <p id="doneMsg"></p>
+        <div class="stack">
+          <button class="btn" id="siguiente" type="button"></button>
+          <a id="comoSig" class="mapa hide" target="_blank" rel="noopener" style="margin:0">📍 Cómo llegar</a>
+          <button class="btn" id="otroApoyo" type="button" style="display:none"></button>
+          <button class="btn alt" id="aLista" type="button">Ver mi lista</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Registros -->
+    <section id="vReg" class="hide">
+      <div id="pend" class="pend hide"><span id="pendTxt"></span><button class="btn small" id="sync" type="button">Enviar ahora</button></div>
+      <div class="chips" data-g="rango">
+        <button type="button" class="chip" data-v="1" aria-pressed="true">Hoy</button>
+        <button type="button" class="chip" data-v="7" aria-pressed="false">7 días</button>
+        <button type="button" class="chip" data-v="30" aria-pressed="false">30 días</button>
+      </div>
+      <div class="sum">
+        <div><b id="sN">0</b><span>servicios</span></div>
+        <div><b id="sOk">0</b><span>recolectados</span></div>
+        <div><b id="sNo">0</b><span>no recolectados</span></div>
+      </div>
+      <input id="q" type="search" placeholder="Buscar cliente u operador" style="margin-bottom:12px" aria-label="Buscar registros">
+      <div id="regs"></div>
+      <p style="text-align:center"><button class="btn small alt" id="salir" type="button">Cerrar sesión en este teléfono</button></p>
+      <p class="version">Versión 7.0</p>
+    </section>
+  </div>
+</div>
+
+<div class="bar hide" id="bar"><button class="btn" id="save" type="button">Guardar</button></div>
+<div class="toast" id="toast" role="status"></div>
+
+<!-- v7: cámara dentro de la app (no sale de Chrome, así Android no la cierra) -->
+<div id="cam" class="cam hide" role="dialog" aria-label="Cámara">
+  <div class="camTop" id="camTit">Apunta y toca el botón blanco</div>
+  <video id="camVid" playsinline muted autoplay></video>
+  <p class="camMsg" id="camMsg"></p>
+  <label class="camAlt" id="camAlt" for="foto">Usar la cámara del teléfono</label>
+  <div class="camBar">
+    <button type="button" id="camNo">✖ Cancelar</button>
+    <button type="button" id="camSi" class="disparo" aria-label="Tomar foto" disabled></button>
+    <span></span>
+  </div>
+</div>
+
 <script>
-  // Liga de la app (Apps Script → Implementar → Administrar implementaciones → URL de la app web).
-  var APP = 'https://script.google.com/macros/s/AKfycbySSER9ZXiwioTeffFx7llM6aEj3qr7RlQ4H5bIrP7tlNfhhq1g-G2Mfr2kW0ADfXPW/exec';
-  document.getElementById('abrir').href = APP;
-  setTimeout(function () { location.replace(APP); }, 400);
-  setTimeout(function () { document.getElementById('msg').textContent = '¿No se abrió? Toca el botón.'; }, 4000);
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mem = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } }
+};
+/* v7: la app vive en GitHub Pages y habla con Apps Script por internet (doPost). */
+const API = 'https://script.google.com/macros/s/AKfycbySSER9ZXiwioTeffFx7llM6aEj3qr7RlQ4H5bIrP7tlNfhhq1g-G2Mfr2kW0ADfXPW/exec';
+const ESPERA = { guardarServicio: 120000, entrar: 25000 };   // ms antes de darse por vencido
+async function srv(fn, ...args){
+  if (navigator.onLine === false) throw new Error('Sin señal');
+  const ctl = window.AbortController ? new AbortController() : null;
+  const t = setTimeout(() => ctl && ctl.abort(), ESPERA[fn] || 40000);
+  let j = null;
+  try {
+    const res = await fetch(API, { method: 'POST', body: JSON.stringify({ fn: fn, args: args }), redirect: 'follow', signal: ctl ? ctl.signal : undefined });
+    j = await res.json();
+  } catch(e){ throw new Error('Sin señal'); }
+  finally { clearTimeout(t); }
+  if (!j || !j.ok){
+    const m = (j && j.error) || 'Error del servidor';
+    if (fn !== 'entrar' && /PIN incorrecto/.test(m)) pinInvalido();   // v5.9: PIN dado de baja o cambiado
+    throw new Error(m);
+  }
+  return j.r;
+}
+
+/* v7: lo pesado (pendientes con fotos y registro a medias) va en IndexedDB: más espacio que localStorage. */
+const db = (() => {
+  let p = null;
+  function abrir(){
+    if (p) return p;
+    p = new Promise((ok, no) => {
+      if (!window.indexedDB) return no(new Error('sin IndexedDB'));
+      const q = indexedDB.open('rsu', 1);
+      q.onupgradeneeded = () => { const d = q.result; if (!d.objectStoreNames.contains('pend')) d.createObjectStore('pend', { keyPath: 'id' }); if (!d.objectStoreNames.contains('kv')) d.createObjectStore('kv'); };
+      q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); q.onblocked = () => no(new Error('IndexedDB ocupado'));
+    });
+    p.catch(() => { p = null; });   // la próxima vez lo vuelve a intentar
+    return p;
+  }
+  function op(store, modo, f){
+    return abrir().then(d => new Promise((ok, no) => {
+      const t = d.transaction(store, modo), q = f(t.objectStore(store));
+      t.oncomplete = () => ok(q ? q.result : undefined);
+      t.onerror = t.onabort = () => no(t.error || new Error('IndexedDB'));
+    }));
+  }
+  return {
+    todos: () => op('pend', 'readonly', s => s.getAll()),
+    poner: r => op('pend', 'readwrite', s => s.put(r)),
+    quitar: id => op('pend', 'readwrite', s => s.delete(id)),
+    leer: k => op('kv', 'readonly', s => s.get(k)),
+    escribir: (k, v) => op('kv', 'readwrite', s => s.put(v, k)),
+    borrar: k => op('kv', 'readwrite', s => s.delete(k))
+  };
+})();
+
+let pin = mem.get('rsu_pin', ''), pending = [], registros = [];
+let yo = mem.get('rsu_yo', '');                   // v5.9: nombre del chofer según su PIN ('' = PIN de oficina)
+function dispositivo(){ let d = mem.get('rsu_disp', ''); if (!d){ d = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); mem.set('rsu_disp', d); } return d; }
+let cat = normalizar(mem.get('rsu_cat', null));
+let turno = mem.get('rsu_turno', null);          // { op, un, ruta, jornada }
+let hoyServ = {};                                 // del servidor: { ruta: [clientes] }
+let actual = null;                                // cliente que se está registrando: { n, fuera, t, m }
+let fotoData = '', fotoDesp = '', pos = null, dias = 1, enviando = false, firmado = false, verOtros = false, verSol = false;
+
+function normalizar(c){
+  c = c || {};
+  const rutas = {};
+  Object.keys(c.rutas || {}).forEach(r => { rutas[r] = (c.rutas[r] || []).map(x => typeof x === 'string' ? { n: x, d: null } : x); });
+  return { operadores: c.operadores || [], unidades: c.unidades || [], rutas: rutas, corte: c.corte == null ? 6 : Number(c.corte), orden: c.orden || {}, distAviso: Number(c.distAviso) || 300 };
+}
+
+/* ---------- utilidades ---------- */
+function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2800); }
+function status(t){ $('status').textContent = t; }
+function pad(n){ return String(n).padStart(2, '0'); }
+function local(d){ return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function nowLocal(){ return local(new Date()); }
+/** Jornada: lo de madrugada (antes de la hora de corte) cuenta para el día anterior. */
+function jornadaDe(d){ const x = new Date(d.getTime()); if (x.getHours() < cat.corte) x.setDate(x.getDate() - 1); x.setHours(12,0,0,0); return x; }
+function jornadaHoy(){ return local(jornadaDe(new Date())).slice(0,10); }
+function diaHoy(){ return jornadaDe(new Date()).getDay(); }
+function pick(g){ const b = document.querySelector('[data-g="'+g+'"] [aria-pressed="true"]'); return b ? b.dataset.v : ''; }
+function marcar(g, v){ document.querySelectorAll('[data-g="'+g+'"] [data-v]').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === v)); }
+function num(n){ return Number(n||0).toLocaleString('es-MX',{maximumFractionDigits:1}); }
+function fmt(s){ const d = new Date(String(s).replace(' ','T')); return isNaN(d) ? s : d.toLocaleString('es-MX',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}); }
+function vibrar(){ try { navigator.vibrate && navigator.vibrate([60, 40, 60]); } catch(e){} }
+
+const VISTAS = ['vTurno','vLista','vApoyo','vSusp','vForm','vDone','vReg'];
+function show(v){
+  VISTAS.forEach(x => $(x).classList.toggle('hide', x !== v));
+  const trabajo = v !== 'vTurno';
+  $('turnoBar').classList.toggle('hide', !trabajo || !turno);
+  $('tabs').classList.toggle('hide', !(v === 'vLista' || v === 'vReg'));
+  $('tLista').setAttribute('aria-selected', v !== 'vReg');
+  $('tReg').setAttribute('aria-selected', v === 'vReg');
+  $('bar').classList.toggle('hide', v !== 'vForm');
+  if (v === 'vLista' && hayVersion) return location.reload();   // v7: versión nueva de la app, se aplica fuera del registro
+  if (v === 'vReg') cargarRegistros();
+  if (v === 'vLista') pintarLista();
+  window.scrollTo(0,0);
+}
+
+/* ---------- PIN ---------- */
+function salirPin(msg){
+  pin = ''; yo = ''; mem.set('rsu_pin', ''); mem.set('rsu_yo', '');
+  $('app').classList.add('hide'); $('bar').classList.add('hide'); $('vPin').classList.remove('hide');
+  $('pin').value = ''; status('Escribe tu PIN.');
+  $('pinErr').textContent = msg || '';
+}
+function pinInvalido(){ if (pin) salirPin('Tu PIN ya no sirve. Pide uno nuevo a la oficina.'); }
+async function entrar(p){
+  $('pinErr').textContent = ''; $('pinOk').disabled = true;
+  try {
+    const r = await srv('entrar', p, dispositivo());
+    if (!r || !r.ok){
+      const ya = !!pin;
+      return salirPin(r && r.bloqueo ? 'Muchos intentos. Espera ' + r.bloqueo + ' minutos y vuelve a intentar.' :
+        ya ? 'Tu PIN ya no sirve. Pide uno nuevo a la oficina.' :
+        'PIN incorrecto.' + (r && r.quedan ? ' Te quedan ' + r.quedan + ' intento(s).' : '') + ' Pídelo a la oficina.');
+    }
+    pin = p; mem.set('rsu_pin', p);
+    if (r.nombre !== yo && turno && r.nombre){ turno.op = r.nombre; turno.jornada = ''; mem.set('rsu_turno', turno); }   // otro chofer en este teléfono: que confirme camión y ruta
+    yo = r.nombre || ''; mem.set('rsu_yo', yo);
+    if (yo) toast('Hola, ' + yo);
+    $('vPin').classList.add('hide'); $('app').classList.remove('hide');
+    status('Con señal: lo que guardes llega a la oficina.');
+    iniciar(); sincronizar(); cargarCatalogo();
+  } catch(e){
+    if (pin){ $('vPin').classList.add('hide'); $('app').classList.remove('hide'); status('Sin señal: se guarda en el teléfono y se envía después.'); iniciar(); }
+    else $('pinErr').textContent = 'Sin señal. Intenta de nuevo cuando tengas internet.';
+  } finally { $('pinOk').disabled = false; }
+}
+$('pinOk').addEventListener('click', () => entrar($('pin').value.trim()));
+$('pin').addEventListener('keydown', e => { if (e.key === 'Enter') entrar($('pin').value.trim()); });
+function cerrarSesion(){
+  if (!confirm('¿Salir? Después se escribe otro PIN.')) return;
+  salirPin('');
+}
+$('salir').addEventListener('click', cerrarSesion);
+$('tSalir').addEventListener('click', cerrarSesion);   // v6.1: botón Salir a la vista, junto a Cambiar
+
+/* ---------- Turno: quién, qué camión, qué ruta ---------- */
+function iniciar(){
+  if (turno && turno.jornada === jornadaHoy()) return empezarTurno();
+  if (turno && yo) turno.op = yo;
+  if (turno && turno.op){
+    $('cOp').textContent = turno.op; $('cUn').textContent = turno.un; $('cRu').textContent = turno.ruta || 'Sin ruta';
+    $('confirmaBox').classList.remove('hide'); $('pasoBox').classList.add('hide');
+  } else { $('confirmaBox').classList.add('hide'); paso(0); }
+  show('vTurno');
+}
+$('mismoTurno').addEventListener('click', () => { turno.jornada = jornadaHoy(); mem.set('rsu_turno', turno); empezarTurno(); });
+$('cambiarTurno').addEventListener('click', () => { $('confirmaBox').classList.add('hide'); paso(0); });
+$('tCambiar').addEventListener('click', () => { $('confirmaBox').classList.add('hide'); paso(0); show('vTurno'); });
+
+let nuevo = {}, pasoActual = 0, otroAbierto = false;
+const PASOS = [
+  { k: 'op', tit: '¿Quién eres?', ic: '👷', lista: () => cat.operadores, otro: 'Mi nombre no está' },
+  { k: 'un', tit: '¿Qué camión traes?', ic: '🚛', lista: () => cat.unidades, otro: 'Mi camión no está' },
+  { k: 'ruta', tit: '¿Qué ruta haces hoy?', ic: '🗺️', lista: () => Object.keys(cat.rutas).sort(), otro: null }
+];
+function paso(i){
+  if (yo){ nuevo.op = yo; if (i < 1) i = 1; }   // v5.9: el PIN ya dice quién es
+  pasoActual = i;
+  const p = PASOS[i];
+  if (i === 2 && !Object.keys(cat.rutas).length){ nuevo.ruta = ''; return terminarTurno(); }
+  const lista = p.lista() || [];
+  $('pasoBox').classList.remove('hide');
+  $('pasoNum').textContent = yo ? 'Paso ' + i + ' de 2' : 'Paso ' + (i+1) + ' de 3';
+  $('pasoTit').textContent = p.tit;
+  $('pasoBuscar').value = '';
+  otroAbierto = false;
+  $('pasoOtro').value = '';
+  $('pasoAtras').classList.toggle('hide', i === (yo ? 1 : 0));
+  pintarPaso();
+  window.scrollTo(0,0);
+}
+function pintarPaso(){
+  const p = PASOS[pasoActual], q = $('pasoBuscar').value.trim().toLowerCase();
+  const total = (p.lista() || []).length;
+  $('pasoBuscar').classList.toggle('hide', total < 12);
+  $('pasoOtroBox').classList.toggle('hide', total > 0 && !otroAbierto);
+  const lista = (p.lista() || []).filter(x => !q || x.toLowerCase().indexOf(q) >= 0);
+  const marcado = nuevo[p.k] || (turno && turno[p.k]) || '';
+  $('pasoOpts').innerHTML = lista.map(x => '<button type="button" class="opt" data-v="' + esc(x) + '" aria-pressed="' + (x === marcado) + '"><span class="ic">' + p.ic + '</span>' + esc(x) + '</button>').join('') +
+    (p.otro && (p.lista() || []).length ? '<button type="button" class="opt otro" data-otro="1"><span class="ic">✏️</span>' + p.otro + '</button>' : '');
+}
+$('pasoBuscar').addEventListener('input', pintarPaso);
+$('pasoOpts').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.otro){ otroAbierto = true; $('pasoOtroBox').classList.remove('hide'); $('pasoOtro').focus(); return; }
+  elegirPaso(b.dataset.v);
+});
+$('pasoOtroOk').addEventListener('click', () => { const v = $('pasoOtro').value.trim(); if (!v) return toast('Escribe primero.'); elegirPaso(v); });
+$('pasoAtras').addEventListener('click', () => paso(Math.max(0, pasoActual - 1)));
+function elegirPaso(v){
+  nuevo[PASOS[pasoActual].k] = v;
+  if (pasoActual < 2) paso(pasoActual + 1); else terminarTurno();
+}
+function terminarTurno(){
+  turno = { op: yo || nuevo.op, un: nuevo.un, ruta: nuevo.ruta || '', jornada: jornadaHoy() };
+  mem.set('rsu_turno', turno); nuevo = {};
+  empezarTurno();
+}
+function empezarTurno(){
+  srv('registrarTurno', pin, turno).catch(() => {});
+  setTimeout(revisarAlertas, 1500);
+  revisarRO();   // v6.5
+  $('tOp').textContent = turno.op;
+  $('tUnRu').textContent = turno.un + (turno.ruta ? ' · ' + turno.ruta : '');
+  verOtros = false; verSol = false; $('buscar').value = '';
+  show('vLista'); cargarAvance(); cargarCatalogo();
+  setTimeout(revisarBorrador, 400);   // v6.6
+}
+
+/* ---------- Lista de hoy ---------- */
+function clientesRuta(){ return (turno && cat.rutas[turno.ruta]) || []; }
+function tocaHoy(c){ return !c.s && !c.su && (!c.d || !!c.d[diaHoy()]); }
+function hechosHoy(){ return hechosRuta(turno ? turno.ruta : ''); }
+function hechosRuta(r){
+  const loc = mem.get('rsu_hoy', {}), j = jornadaHoy();
+  const lista = ((loc.dia === j && loc.rutas && loc.rutas[r]) || []).concat(hoyServ[r] || []);
+  return lista.filter((c, i) => lista.indexOf(c) === i);
+}
+function marcarHecho(ruta, cliente){
+  if (!ruta || !cliente) return;
+  const j = jornadaHoy(); let loc = mem.get('rsu_hoy', {});
+  if (loc.dia !== j) loc = { dia: j, rutas: {} };
+  loc.rutas[ruta] = (loc.rutas[ruta] || []).filter(c => c !== cliente).concat([cliente]);
+  mem.set('rsu_hoy', loc);
+}
+function posOrden(n){ const o = (turno && cat.orden && cat.orden[turno.ruta]) || []; const i = o.indexOf(n); return i < 0 ? 9999 : i; }
+function botonCli(c, hecho, origen){
+  if (c.su) return '<button type="button" class="cli susp" data-n="' + esc(c.n) + '" data-o="' + (origen || 'hoy') + '"><span class="stop">⛔</span><span>' +
+    esc(c.n) + '<small>Suspendido ' + esc(c.su) + '</small></span></button>';
+  const i = (origen || 'hoy') === 'hoy' ? posOrden(c.n) : 9999;
+  return '<button type="button" class="cli' + (hecho ? ' hecho' : '') + '" data-n="' + esc(c.n) + '" data-o="' + (origen || 'hoy') + '">' +
+    (i < 9999 ? '<span class="nro">' + (i + 1) + '</span>' : '<span class="ic"></span>') + '<span>' + esc(c.n) + '</span></button>';
+}
+function pintarLista(){
+  const todos = clientesRuta(), hechos = hechosHoy(), q = $('buscar').value.trim().toLowerCase();
+  const hoy = todos.filter(tocaHoy).sort((a, b) => posOrden(a.n) - posOrden(b.n)), otros = todos.filter(c => !tocaHoy(c) && !c.s && !c.su), sol = todos.filter(c => c.s && !c.su), susp = todos.filter(c => c.su);
+  const listos = hoy.filter(c => hechos.indexOf(c.n) >= 0);
+  const filtra = arr => arr.filter(c => !q || c.n.toLowerCase().indexOf(q) >= 0);
+  const pend = filtra(hoy.filter(c => hechos.indexOf(c.n) < 0)), ok = filtra(listos);
+
+  $('progBox').classList.toggle('hide', !hoy.length);
+  $('progNum').innerHTML = listos.length + ' de ' + hoy.length + ' <small>clientes de hoy</small>' + (listos.length === hoy.length && hoy.length ? ' 🎉' : '');
+  $('progBar').style.width = (hoy.length ? Math.round(listos.length / hoy.length * 100) : 0) + '%';
+  $('buscar').classList.toggle('hide', todos.length < 10);
+
+  let html = '';
+  pintarRO();
+  if (!turno.ruta || !todos.length) html = roActivos().length ? '' : '<div class="empty">No hay lista de clientes para esta ruta.<br>Usa “Otro cliente”.</div>';
+  else if (!hoy.length) html = roActivos().length ? '' : '<div class="empty">Hoy no hay clientes programados en esta ruta.</div>';
+  else {
+    if (pend.length) html += '<div class="sep">Te faltan (' + pend.length + ')</div>' + pend.map(c => botonCli(c, false)).join('');
+    else if (!q) html += '<div class="empty" style="color:var(--ok);font-weight:700">¡Terminaste los clientes de hoy!</div>';
+    if (ok.length) html += '<div class="sep">Ya registrados (' + ok.length + ')</div>' + ok.map(c => botonCli(c, true)).join('');
+    if (q && !pend.length && !ok.length) html += '<div class="empty">Nada con “' + esc(q) + '”.</div>';
+  }
+  $('lista').innerHTML = html;
+
+  const grupo = (arr, abierto, id, titulo, boton, origen) => {
+    const f = filtra(arr);
+    if (!arr.length) return '';
+    if (abierto || q) return f.length ? '<div class="sep">' + titulo + ' (' + f.length + ')</div>' + f.map(c => botonCli(c, hechos.indexOf(c.n) >= 0, origen)).join('') : '';
+    return '<button type="button" class="btn alt" id="' + id + '" style="margin:6px 0 12px">' + boton + ' (' + arr.length + ')</button>';
+  };
+  const fs = filtra(susp);
+  $('otrosBox').innerHTML = (fs.length ? '<div class="sep" style="color:#b42318">⛔ Suspendidos: no dar servicio (' + fs.length + ')</div>' + fs.map(c => botonCli(c, false, 'susp')).join('') : '') +
+    grupo(sol, verSol, 'verSol', 'A solicitud', 'Ver clientes a solicitud', 'sol') +
+    grupo(otros, verOtros, 'verOtros', 'No tocan hoy', 'Ver clientes que no tocan hoy', 'otros');
+}
+$('buscar').addEventListener('input', pintarLista);
+$('otrosBox').addEventListener('click', e => { if (e.target.id === 'verOtros'){ verOtros = true; pintarLista(); } if (e.target.id === 'verSol'){ verSol = true; pintarLista(); } });
+['lista','otrosBox'].forEach(id => $(id).addEventListener('click', e => {
+  const b = e.target.closest('.cli'); if (!b) return;
+  const c = clientesRuta().filter(x => x.n === b.dataset.n)[0];
+  if (!c) return;
+  if (c.su) return abrirSusp(c, { o: 'hoy' });
+  if (b.classList.contains('hecho') && !confirm(c.n + ' ya está registrado hoy.\n¿Registrar otra vez?')) return;
+  abrirForm({ n: c.n, fuera: false, t: c.t, m: c.m, c: c.c, d: c.d, s: c.s, o: b.dataset.o });
+}));
+$('otroCliente').addEventListener('click', () => abrirForm({ n: '', fuera: true, o: 'fuera' }));
+/* ---------- Apoyo a otra ruta (v5.7) ---------- */
+let apRuta = '';
+const sinAcento = t => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+function botonApoyo(c, r, hecho, nro, conRuta){
+  if (c.su) return '<button type="button" class="cli susp" data-n="' + esc(c.n) + '" data-r="' + esc(r) + '"><span class="stop">⛔</span><span>' +
+    esc(c.n) + '<small>' + (conRuta ? 'Ruta ' + esc(r) + ' · ' : '') + 'Suspendido ' + esc(c.su) + '</small></span></button>';
+  return '<button type="button" class="cli' + (hecho ? ' hecho' : '') + '" data-n="' + esc(c.n) + '" data-r="' + esc(r) + '">' +
+    (nro ? '<span class="nro">' + nro + '</span>' : '<span class="ic"></span>') +
+    '<span>' + esc(c.n) + (conRuta ? '<small>Ruta ' + esc(r) + '</small>' : '') + '</span></button>';
+}
+function pintarApoyo(){
+  const q = sinAcento($('apBuscar').value.trim());
+  const propias = turno ? turno.ruta : '';
+  let html = '';
+  if (q){
+    const res = [];
+    Object.keys(cat.rutas).sort().forEach(r => (cat.rutas[r] || []).forEach(c => { if (sinAcento(c.n).indexOf(q) >= 0) res.push([c, r]); }));
+    $('apTit').textContent = 'Apoyo a otra ruta';
+    html = res.length ? '<div class="sep">Encontrados (' + res.length + ')</div>' + res.slice(0, 80).map(([c, r]) => botonApoyo(c, r, hechosRuta(r).indexOf(c.n) >= 0, 0, true)).join('') +
+      (res.length > 80 ? '<div class="empty">Escribe más letras para ver menos.</div>' : '') : '<div class="empty">Nada con “' + esc($('apBuscar').value.trim()) + '”.</div>';
+  } else if (!apRuta){
+    $('apTit').textContent = 'Apoyo a otra ruta';
+    const rs = Object.keys(cat.rutas).sort().filter(r => r !== propias);
+    html = '<div class="sep">¿A qué ruta vas a apoyar?</div>' + rs.map(r => {
+      const hoy = (cat.rutas[r] || []).filter(tocaHoy).length;
+      return '<button type="button" class="cli" data-ruta="' + esc(r) + '"><span style="font-size:22px">🗺️</span><span>' + esc(r) + '<small>' + hoy + (hoy === 1 ? ' cliente hoy' : ' clientes hoy') + '</small></span></button>';
+    }).join('');
+  } else {
+    $('apTit').textContent = 'Ruta ' + apRuta;
+    const ord = (cat.orden && cat.orden[apRuta]) || [], pos = n => { const i = ord.indexOf(n); return i < 0 ? 9999 : i; };
+    const todos = cat.rutas[apRuta] || [], hechos = hechosRuta(apRuta);
+    const hoy = todos.filter(tocaHoy).sort((a, b) => pos(a.n) - pos(b.n)), resto = todos.filter(c => !tocaHoy(c) && !c.su), susp = todos.filter(c => c.su);
+    const pend = hoy.filter(c => hechos.indexOf(c.n) < 0), ok = hoy.filter(c => hechos.indexOf(c.n) >= 0);
+    if (pend.length) html += '<div class="sep">Le faltan hoy (' + pend.length + ')</div>' + pend.map(c => botonApoyo(c, apRuta, false, pos(c.n) < 9999 ? pos(c.n) + 1 : 0)).join('');
+    if (ok.length) html += '<div class="sep">Ya registrados (' + ok.length + ')</div>' + ok.map(c => botonApoyo(c, apRuta, true, pos(c.n) < 9999 ? pos(c.n) + 1 : 0)).join('');
+    if (susp.length) html += '<div class="sep" style="color:#b42318">⛔ Suspendidos: no dar servicio (' + susp.length + ')</div>' + susp.map(c => botonApoyo(c, apRuta, false, 0)).join('');
+    if (resto.length) html += '<div class="sep">Otros clientes de la ruta (' + resto.length + ')</div>' + resto.map(c => botonApoyo(c, apRuta, hechos.indexOf(c.n) >= 0, 0)).join('');
+    if (!todos.length) html = '<div class="empty">Esta ruta no tiene clientes.</div>';
+  }
+  $('apLista').innerHTML = html;
+}
+function abrirApoyo(ruta){ apRuta = ruta || ''; $('apBuscar').value = ''; pintarApoyo(); show('vApoyo'); window.scrollTo(0, 0); }
+$('apoyoBtn').addEventListener('click', () => abrirApoyo(''));
+$('apBuscar').addEventListener('input', pintarApoyo);
+$('apVolver').addEventListener('click', () => { if (apRuta && !$('apBuscar').value.trim()){ apRuta = ''; pintarApoyo(); } else show('vLista'); });
+$('apLista').addEventListener('click', e => {
+  const b = e.target.closest('.cli'); if (!b) return;
+  if (b.dataset.ruta){ apRuta = b.dataset.ruta; pintarApoyo(); window.scrollTo(0, 0); return; }
+  const r = b.dataset.r, c = (cat.rutas[r] || []).filter(x => x.n === b.dataset.n)[0];
+  if (!c) return;
+  if (c.su){ apRuta = r; return abrirSusp(c, { o: 'apoyo', ruta: r }); }
+  if (b.classList.contains('hecho') && !confirm(c.n + ' ya está registrado hoy.\n¿Registrar otra vez?')) return;
+  apRuta = r;
+  abrirForm({ n: c.n, fuera: false, t: c.t, m: c.m, c: c.c, d: c.d, s: c.s, o: 'apoyo', ruta: r });
+});
+$('otroApoyo').addEventListener('click', () => abrirApoyo(actual && actual.ruta));
+/* ---------- Cliente suspendido (v5.8) ---------- */
+let suspPend = null;
+function abrirSusp(c, ctx){
+  suspPend = { c: c, ctx: ctx };
+  $('suNombre').textContent = c.n;
+  $('suHasta').textContent = 'Suspendido ' + c.su + (ctx.o === 'apoyo' ? ' · Ruta ' + ctx.ruta : '');
+  vibrar(); show('vSusp'); window.scrollTo(0, 0);
+}
+$('suVolver').addEventListener('click', () => show(suspPend && suspPend.ctx.o === 'apoyo' ? 'vApoyo' : 'vLista'));
+$('suAutorizado').addEventListener('click', () => {
+  if (!suspPend) return;
+  const c = suspPend.c, x = suspPend.ctx;
+  abrirForm({ n: c.n, fuera: false, t: c.t, m: c.m, c: c.c, d: c.d, s: c.s, su: c.su, o: x.o, ruta: x.ruta });
+});
+async function cargarAvance(){
+  try { hoyServ = (await srv('registradosHoy', pin)) || {}; } catch(e){ return; }
+  if (!$('vLista').classList.contains('hide')) pintarLista();
+}
+
+/* ---------- Formulario ---------- */
+function abrirForm(c){
+  actual = c;
+  $('fCliente').textContent = c.fuera ? 'Otro cliente' : c.n;
+  ponerMapa($('comoLlegar'), c.fuera ? '' : c.n, '📍 Cómo llegar', c.ruta);
+  $('apoyoTag').classList.toggle('hide', c.o !== 'apoyo');
+  $('apoyoTag').textContent = c.o === 'apoyo' ? '🤝 Apoyo a la ruta ' + c.ruta : '';
+  $('roTag').classList.toggle('hide', !c.asig);   // v6.5
+  $('roTag').textContent = c.asig ? '🚛 Roll Off: ' + [c.asig.sv, c.asig.tam, c.asig.nota].filter(Boolean).join(' · ') : '';
+  $('lblEstado').textContent = c.asig && c.asig.sv === 'Colocación' ? '¿Se dejó el contenedor?' : '¿Se recolectó?';
+  $('suspTag').classList.toggle('hide', !c.su);
+  $('fueraBox').classList.toggle('hide', !c.fuera);
+  $('clienteTxt').value = '';
+  const conTipo = !!c.o && c.o !== 'hoy' && c.o !== 'apoyo' && c.o !== 'asig';
+  $('tservBox').classList.toggle('hide', !conTipo);
+  $('lblTserv').classList.toggle('first', !c.fuera);
+  $('lblEstado').classList.toggle('first', !c.fuera && !conTipo);
+  prepararTipoServicio(c, conTipo);
+  marcar('estado', ''); $('siBox').classList.add('hide'); $('noBox').classList.add('hide');
+  const ult = mem.get('rsu_ult', {})[c.n] || {};
+  marcar('tipo', c.t || ult.t || '');
+  marcar('motivo', '');
+  $('cantidad').value = 0;
+  prepararCantidad(c, ult);
+  const tA = c.asig && c.asig.tam ? TAMANOS.filter(t => t.col === c.asig.tam)[0] : null;   // v6.5: el tamaño asignado ya viene marcado
+  if (tA){
+    if ($('medBox').classList.contains('hide')){ if (visibles.indexOf(tA.col) < 0) visibles.push(tA.col); }
+    else aplicarMedida(tA.clase);
+    modo = 'tam'; cuenta = {}; cuenta[tA.col] = 1; pintarTam();
+  }
+  $('recibio').value = ''; $('obs').value = '';
+  $('firmaDet').open = false; $('obsDet').open = false;
+  limpiarFirma(); pistasFirma(false);
+  $('ferr').textContent = ''; fotoData = ''; fotoDesp = ''; $('foto').value = ''; $('fotoD').value = '';
+  $('prev').style.display = 'none'; $('prevD').style.display = 'none';
+  $('fotoBtn').classList.remove('ok'); $('fotoDBtn').classList.remove('ok');
+  textosFoto(false);
+  pedirUbicacion();
+  show('vForm');
+  if (c.fuera) $('clienteTxt').focus();
+}
+$('volver').addEventListener('click', () => borrarBorrador() || show(actual && actual.su && !actual.asig ? 'vSusp' : actual && actual.o === 'apoyo' ? 'vApoyo' : 'vLista'));
+
+/* ---------- Regular, Extra o Recuperado ---------- */
+let sugerido = '';
+const diaCorto = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric', month: 'short' }); };
+function prepararTipoServicio(c, conTipo){
+  sugerido = '';
+  marcar('tserv', conTipo && c.o === 'sol' ? 'Extra' : '');
+  $('recBox').classList.add('hide');
+  if (!conTipo) return;
+  // Días recientes en que le tocaba (o los últimos días si no tiene días fijos)
+  const base = jornadaDe(new Date()), dias = [];
+  for (let i = 1; i <= 14 && dias.length < 4; i++){
+    const d = new Date(base.getTime()); d.setDate(d.getDate() - i);
+    if (c.d && !c.s && !c.d[d.getDay()]) continue;
+    dias.push(local(d).slice(0, 10));
+  }
+  pintarDiasRec(dias, '');
+  if (c.n && turno && turno.ruta) srv('diaPorRecuperar', pin, turno.ruta, c.n).then(k => {
+    if (!k || actual !== c) return;
+    sugerido = k;
+    if (dias.indexOf(k) < 0){ dias.push(k); dias.sort().reverse(); if (dias.length > 4) dias.splice(dias.indexOf(k) === 4 ? 3 : 4, 1); }
+    pintarDiasRec(dias, pick('tserv') === 'Recuperado' ? (pick('recup') || k) : '');
+  }).catch(() => {});
+}
+function pintarDiasRec(dias, marcado){
+  $('recChips').innerHTML = dias.map(k => '<button type="button" class="chip" data-v="' + k + '" aria-pressed="' + (k === marcado) + '">' + esc(diaCorto(k)) + (k === sugerido ? ' · sin visita' : '') + '</button>').join('');
+}
+
+/* ---------- Ubicación del cliente (v5.6) ---------- */
+function coordsDe(nombre, ruta){ const c = ((ruta ? cat.rutas[ruta] : clientesRuta()) || []).filter(x => x.n === nombre)[0]; return c && c.la && c.lo ? { lat: Number(c.la), lng: Number(c.lo) } : null; }
+function enlaceMaps(k){ return 'https://www.google.com/maps/dir/?api=1&destination=' + k.lat + ',' + k.lng + '&travelmode=driving'; }
+function ponerMapa(el, nombre, texto, ruta){
+  const k = nombre ? coordsDe(nombre, ruta) : null;
+  el.classList.toggle('hide', !k);
+  if (k){ el.href = enlaceMaps(k); el.textContent = texto; }
+}
+function metros(a, b){
+  const R = 6371000, rad = x => x * Math.PI / 180;
+  const h = Math.pow(Math.sin(rad(b.lat - a.lat) / 2), 2) + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.pow(Math.sin(rad(b.lng - a.lng) / 2), 2);
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+/* ---------- Contenedores y tolvas por tamaño ---------- */
+// Deben coincidir con TAMANOS en Code.gs.
+const TAMANOS = [
+  { col: 'Cont. 1.5 m³', m3: 1.5, clase: 'Contenedores', et: '1.5 m³' }, { col: 'Cont. 2 m³', m3: 2, clase: 'Contenedores', et: '2 m³' },
+  { col: 'Cont. 2.5 m³', m3: 2.5, clase: 'Contenedores', et: '2.5 m³' }, { col: 'Cont. 3 m³', m3: 3, clase: 'Contenedores', et: '3 m³' },
+  { col: 'Cont. 6 m³', m3: 6, clase: 'Contenedores', et: '6 m³' },
+  { col: 'Tolva 15 m³', m3: 15, clase: 'Tolva', et: '15 m³' }, { col: 'Tolva 21 m³', m3: 21, clase: 'Tolva', et: '21 m³' },
+  { col: 'Tolva 30 m³', m3: 30, clase: 'Tolva', et: '30 m³' }, { col: 'Tolva 40 m³', m3: 40, clase: 'Tolva', et: '40 m³' },
+  { col: 'Tambo 200 L', m3: 0.2, clase: 'Tambos', et: '200 L' }, { col: 'Tambo 70 L', m3: 0.07, clase: 'Tambos', et: '70 L' },
+  { col: 'Tambo 60 L', m3: 0.06, clase: 'Tambos', et: '60 L' },
+  { col: 'Cartucho 30 m³', m3: 30, clase: 'Cartuchos', et: '30 m³' }, { col: 'Cisterna 15 m³', m3: 15, clase: 'Cisternas', et: '15 m³' }   // v6.5
+];
+const PIEZA = { Contenedores: 'Contenedor', Tolva: 'Tolva', Tambos: 'Tambo', Cartuchos: 'Cartucho', Cisternas: 'Cisterna' };
+let modo = 'gen', inv = {}, cuenta = {}, visibles = [];
+const nombreTam = t => PIEZA[t.clase] + ' ' + t.et;
+const lista2 = arr => arr.length > 1 ? arr.slice(0, -1).join(', ') + ' y ' + arr[arr.length - 1] : (arr[0] || '');
+function prepararCantidad(c, ult){
+  inv = c.c || {}; cuenta = {};
+  const tiene = TAMANOS.filter(t => inv[t.col] > 0);
+  if (tiene.length){
+    modo = 'tam'; visibles = tiene.map(t => t.col);
+    $('medBox').classList.add('hide');
+    $('todos').classList.remove('hide');
+    $('todos').textContent = 'Todos: ' + lista2(tiene.map(t => inv[t.col] + ' de ' + t.et + (t.clase !== 'Contenedores' ? ' (' + PIEZA[t.clase].toLowerCase() + ')' : '')));
+    $('aGen').classList.remove('hide');
+    pintarTam();
+  } else {
+    $('medBox').classList.remove('hide');
+    $('todos').classList.add('hide');
+    $('aGen').classList.add('hide');
+    aplicarMedida(c.m || ult.m || 'Contenedores');
+  }
+}
+function aplicarMedida(m){
+  marcar('medida', m);
+  if (TAMANOS.some(t => t.clase === m)){
+    modo = 'tam'; cuenta = {};
+    visibles = TAMANOS.filter(t => t.clase === m).map(t => t.col);
+    pintarTam();
+  } else { modo = 'gen'; pintarTam(); }
+}
+function pintarTam(){
+  $('tamBox').classList.toggle('hide', modo !== 'tam');
+  $('genBox').classList.toggle('hide', modo !== 'gen');
+  if (modo !== 'tam') return;
+  $('otroTam').classList.toggle('hide', visibles.length >= TAMANOS.length);
+  $('tamList').innerHTML = TAMANOS.filter(t => visibles.indexOf(t.col) >= 0).map(t => {
+    const n = cuenta[t.col] || 0;
+    return '<div class="tam' + (n ? ' on' : '') + '" data-col="' + esc(t.col) + '"><div><b>' + esc(t.et) + '</b>' +
+      '<small>' + PIEZA[t.clase] + (inv[t.col] ? ' · tiene ' + inv[t.col] : '') + '</small></div>' +
+      '<button type="button" data-d="-1" aria-label="Menos ' + esc(nombreTam(t)) + '">−</button><output>' + n + '</output>' +
+      '<button type="button" data-d="1" aria-label="Más ' + esc(nombreTam(t)) + '">+</button></div>';
+  }).join('');
+  const vol = TAMANOS.reduce((s, t) => s + (cuenta[t.col] || 0) * t.m3, 0);
+  $('volTxt').textContent = vol ? 'Total: ' + num(vol) + ' m³' : '';
+}
+$('tamList').addEventListener('click', e => {
+  const b = e.target.closest('button[data-d]'); if (!b) return;
+  const col = b.closest('.tam').dataset.col;
+  cuenta[col] = Math.max(0, (cuenta[col] || 0) + Number(b.dataset.d));
+  pintarTam();
+});
+$('todos').addEventListener('click', () => { cuenta = Object.assign({}, inv); pintarTam(); });
+$('otroTam').addEventListener('click', () => { visibles = TAMANOS.map(t => t.col); pintarTam(); });
+$('aGen').addEventListener('click', () => {
+  $('medBox').classList.remove('hide'); $('todos').classList.add('hide'); $('aGen').classList.add('hide');
+  cuenta = {}; aplicarMedida('Bolsas');
+});
+
+document.querySelectorAll('[data-g]').forEach(g => g.addEventListener('click', e => {
+  const b = e.target.closest('[data-v]'); if (!b || !g.contains(b)) return;
+  g.querySelectorAll('[data-v]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  if (g.dataset.g === 'estado'){
+    const si = b.dataset.v === 'Recolectado';
+    $('siBox').classList.toggle('hide', !si || esColocacion()); $('noBox').classList.toggle('hide', si);
+    pistasFirma(si); textosFoto(si && !esColocacion());
+  }
+  if (g.dataset.g === 'rango'){ dias = Number(b.dataset.v); cargarRegistros(); }
+  if (g.dataset.g === 'medida') aplicarMedida(b.dataset.v);
+  if (g.dataset.g === 'tserv'){
+    const rec = b.dataset.v === 'Recuperado';
+    $('recBox').classList.toggle('hide', !rec);
+    if (rec && !pick('recup')){ const primero = document.querySelector('#recChips [data-v="' + (sugerido || '') + '"]') || document.querySelector('#recChips [data-v]'); if (primero) marcar('recup', primero.dataset.v); }
+  }
+}));
+$('mas').addEventListener('click', () => { $('cantidad').value = Math.max(0, (parseFloat($('cantidad').value) || 0) + 1); });
+$('menos').addEventListener('click', () => { $('cantidad').value = Math.max(0, (parseFloat($('cantidad').value) || 0) - 1); });
+$('cantidad').addEventListener('focus', e => { if (e.target.value === '0') e.target.value = ''; });
+
+/* v6.2: cuando sí se recoge, dos fotos: ANTES (con la basura) y DESPUÉS (vacío). Si no se pudo, una foto de evidencia. */
+let fotosDos = false;
+function esColocacion(){ return !!(actual && actual.asig && actual.asig.sv === 'Colocación'); }   // v6.5: solo se deja el contenedor
+function textosFoto(si){
+  fotosDos = si;
+  $('fotoDBox').classList.toggle('hide', !si);
+  $('fotoBtn').innerHTML = fotoData ? '✅ ' + (si ? 'Foto ANTES lista' : 'Foto lista') + '<small>tocar para cambiar</small>'
+    : si ? '📷 Foto ANTES<small>con la basura, antes de cargar</small>' : esColocacion() ? '📷 Foto del contenedor<small>ya colocado</small>' : '📷 Tomar foto';
+  $('fotoDBtn').innerHTML = fotoDesp ? '✅ Foto DESPUÉS lista<small>tocar para cambiar</small>'
+    : '📷 Foto DESPUÉS<small>contenedor vacío, ya cargado</small>';
+  $('fotoBtn').classList.toggle('ok', !!fotoData); $('fotoDBtn').classList.toggle('ok', !!fotoDesp);
+}
+/* v6.6: la foto se achica sin abrirla completa (menos memoria) y se suelta la memoria en cuanto queda lista */
+function achicar(src, w, h){
+  const max = 1024, k = Math.min(1, max / Math.max(w, h));   // v5.8: 1024 px para gastar menos datos
+  const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+  c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+  const data = c.toDataURL('image/jpeg', 0.65);
+  c.width = c.height = 0;   // suelta la memoria del lienzo
+  return data;
+}
+function fotoLista(input, prev, listo, data){
+  input.value = '';   // suelta el archivo de la cámara
+  listo(data); prev.src = data; prev.style.display = 'block'; textosFoto(fotosDos);
+  guardarBorrador();
+}
+function leerFotoClasica(f, input, prev, listo){
+  const img = new Image(), url = URL.createObjectURL(f);
+  img.onload = () => {
+    const data = achicar(img, img.naturalWidth || img.width, img.naturalHeight || img.height);
+    URL.revokeObjectURL(url); img.src = '';
+    fotoLista(input, prev, listo, data);
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); toast('No se pudo leer la foto. Intenta otra vez.'); };
+  img.src = url;
+}
+function leerFoto(input, prev, listo){
+  input.addEventListener('change', async e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    if (window.createImageBitmap){
+      try {
+        const b = await createImageBitmap(f, { resizeWidth: 1024, resizeQuality: 'medium' });   // decodifica ya chica
+        const data = achicar(b, b.width, b.height);
+        if (b.close) b.close();
+        return fotoLista(input, prev, listo, data);
+      } catch(err){ /* teléfono viejo: se usa la forma de antes */ }
+    }
+    leerFotoClasica(f, input, prev, listo);
+  });
+}
+leerFoto($('foto'), $('prev'), d => { fotoData = d; });
+document.addEventListener('visibilitychange', () => { if (document.hidden && !$('vForm').classList.contains('hide')) guardarBorrador(); });
+leerFoto($('fotoD'), $('prevD'), d => { fotoDesp = d; });
+
+/* ---------- Cámara dentro de la app (v7) ----------
+   Abrir la app de Cámara saca a Chrome de la pantalla y Android lo puede cerrar ("memoria insuficiente").
+   Aquí la cámara se abre dentro de la misma app. Si el teléfono no la deja, se usa la cámara del teléfono. */
+let camStream = null, camDestino = null, camNativa = false;
+function usarCamaraNativa(){ return camNativa || !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia); }
+async function abrirCamara(input, prev, listo, titulo){
+  camDestino = { input: input, prev: prev, listo: listo };
+  $('camAlt').setAttribute('for', input.id); $('camAlt').classList.remove('grande');
+  $('camTit').textContent = titulo || 'Apunta y toca el botón blanco';
+  $('camMsg').textContent = 'Abriendo cámara…'; $('camSi').disabled = true;
+  $('cam').classList.remove('hide'); document.body.style.overflow = 'hidden';
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 1280 } } });
+    if ($('cam').classList.contains('hide')){ cerrarCamara(); return; }   // la cerraron mientras abría
+    const v = $('camVid'); v.srcObject = camStream;
+    try { await v.play(); } catch(e){}
+    $('camMsg').textContent = ''; $('camSi').disabled = false;
+  } catch(e){
+    if (camStream){ camStream.getTracks().forEach(t => t.stop()); camStream = null; }
+    camNativa = true;   // por hoy usa la cámara del teléfono
+    $('camTit').textContent = 'No se pudo abrir la cámara aquí';
+    $('camMsg').textContent = /NotAllowed|Permission/i.test(e && e.name || '') ? 'Falta dar permiso de cámara a la app.' : '';
+    $('camAlt').classList.add('grande');
+  }
+}
+function cerrarCamara(){
+  if (camStream){ camStream.getTracks().forEach(t => t.stop()); camStream = null; }
+  const v = $('camVid'); try { v.pause(); } catch(e){} v.srcObject = null;
+  $('cam').classList.add('hide'); document.body.style.overflow = '';
+}
+$('camSi').addEventListener('click', () => {
+  const v = $('camVid'), d = camDestino;
+  if (!v.videoWidth || !d) return;
+  const data = achicar(v, v.videoWidth, v.videoHeight);
+  cerrarCamara();
+  fotoLista(d.input, d.prev, d.listo, data);
+});
+$('camNo').addEventListener('click', cerrarCamara);
+$('camAlt').addEventListener('click', () => { guardarBorrador(); setTimeout(cerrarCamara, 50); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && camStream) cerrarCamara(); });
+[['fotoBtn', 'foto', 'prev', d => { fotoData = d; }], ['fotoDBtn', 'fotoD', 'prevD', d => { fotoDesp = d; }]].forEach(x => {
+  $(x[0]).addEventListener('click', e => {
+    guardarBorrador();   // v6.6: antes de abrir la cámara
+    if (usarCamaraNativa()) return;   // se abre la cámara del teléfono, como antes
+    e.preventDefault();
+    const tit = x[0] === 'fotoDBtn' ? 'Foto DESPUÉS: contenedor vacío' : fotosDos ? 'Foto ANTES: con la basura' : esColocacion() ? 'Foto del contenedor ya colocado' : 'Apunta y toca el botón blanco';
+    abrirCamara($(x[1]), $(x[2]), x[3], tit);
+  });
+});
+
+function pedirUbicacion(){
+  pos = null;
+  if (!navigator.geolocation){ $('gpsTxt').textContent = '📍 Este teléfono no da ubicación.'; return; }
+  $('gpsTxt').textContent = '📍 Buscando ubicación…';
+  navigator.geolocation.getCurrentPosition(p => {
+    pos = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy };
+    $('gpsTxt').textContent = '📍 Ubicación lista' + (pos.acc ? ' (±' + Math.round(pos.acc) + ' m)' : '');
+  }, () => { $('gpsTxt').innerHTML = '📍 Sin ubicación. <a href="#" id="gpsRe">Intentar otra vez</a>'; },
+  { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+}
+/** v6.3: ubicación nueva en el momento de guardar (no la de cuando se abrió el cliente). null si no llega a tiempo. */
+function ubicacionAhora(ms){
+  return new Promise(ok => {
+    if (!navigator.geolocation) return ok(null);
+    let listo = false; const fin = v => { if (!listo){ listo = true; ok(v); } };
+    setTimeout(() => fin(null), ms + 500);
+    navigator.geolocation.getCurrentPosition(p => fin({ lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy }),
+      () => fin(null), { enableHighAccuracy: true, timeout: ms, maximumAge: 0 });
+  });
+}
+$('gpsTxt').addEventListener('click', e => { if (e.target.id === 'gpsRe'){ e.preventDefault(); pedirUbicacion(); } });
+
+$('save').addEventListener('click', async () => {
+  const estado = pick('estado');
+  const cliente = actual.fuera ? $('clienteTxt').value.trim() : actual.n;
+  const r = {
+    id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2,7),
+    fecha: nowLocal(), operador: turno.op, unidad: turno.un, ruta: (actual.o === 'apoyo' ? actual.ruta : turno.ruta) || '',
+    apoyoDe: actual.o === 'apoyo' ? (turno.ruta || 'Sin ruta') : '',
+    cliente: cliente, fuera: !!actual.fuera && !!turno.ruta,
+    estado: estado, tipo: '', cantidad: 0, medida: '', motivo: '', obs: $('obs').value.trim(),
+    lat: pos ? pos.lat : '', lng: pos ? pos.lng : '', foto: fotoData, fotoDespues: '',
+    recibio: $('recibio').value.trim(), firma: firmado ? exportarFirma() : ''
+  };
+  const conTipo = !!actual.o && actual.o !== 'hoy' && actual.o !== 'apoyo' && actual.o !== 'asig';
+  r.tipoServicio = actual.o === 'asig' ? 'Extra' : conTipo ? pick('tserv') : 'Regular';
+  if (actual.asig){ r.asig = actual.asig.id; r.ruta = actual.ruta || turno.ruta || ''; r.apoyoDe = ''; }   // v6.5
+  if (r.tipoServicio === 'Recuperado') r.recupera = pick('recup');
+  let falta = '';
+  if (!cliente) falta = 'Escribe el nombre del cliente.';
+  else if (conTipo && !r.tipoServicio) falta = 'Toca “Extra” o “Recuperado”.';
+  else if (r.tipoServicio === 'Recuperado' && !r.recupera) falta = 'Toca qué día se recupera.';
+  else if (!estado) falta = 'Toca “Sí” o “No se pudo”.';
+  else if (estado === 'Recolectado' && esColocacion()){   // v6.5: solo se deja el contenedor; una foto
+    r.estado = 'Colocado';
+    if (actual.asig.tam) r.contenedores = { [actual.asig.tam]: 1 };
+    if (!fotoData) falta = 'Toma la foto del contenedor ya colocado.';
+  }
+  else if (estado === 'Recolectado'){
+    r.tipo = pick('tipo');
+    if (modo === 'tam'){
+      const cont = {}; let piezas = 0; const clases = {};
+      TAMANOS.forEach(t => { const n = cuenta[t.col] || 0; if (n){ cont[t.col] = n; piezas += n; clases[t.clase] = 1; } });
+      r.contenedores = cont; r.cantidad = piezas;
+      r.medida = Object.keys(clases).join(' + ') || pick('medida') || 'Contenedores';
+      if (!r.tipo) falta = 'Toca qué basura se recogió.';
+      else if (!piezas) falta = 'Toca + en el tamaño que se recogió.';
+    } else {
+      r.cantidad = parseFloat($('cantidad').value) || 0; r.medida = pick('medida') || 'Bolsas';
+      if (!r.tipo) falta = 'Toca qué basura se recogió.';
+      else if (!(r.cantidad > 0)) falta = 'Pon cuánto se recogió (botón +).';
+    }
+  } else {
+    r.motivo = pick('motivo');
+    if (!r.motivo) falta = 'Toca por qué no se pudo.';
+  }
+  if (!falta && r.estado === 'Recolectado'){   // v6.2: dos fotos obligatorias
+    r.fotoDespues = fotoDesp;
+    if (!fotoData) falta = 'Toma la foto de ANTES (con la basura).';
+    else if (!fotoDesp) falta = 'Toma la foto de DESPUÉS (contenedor vacío).';
+  }
+  if (!falta && r.firma && !r.recibio){ falta = 'Escribe el nombre de quien firmó.'; $('firmaDet').open = true; }
+  if (!falta && actual.su && estado === 'Recolectado' && !r.obs){
+    falta = 'Cliente suspendido: escribe en la nota quién de la oficina te autorizó.';
+    $('obsDet').open = true;
+  }
+  if (!falta && r.estado !== 'No recolectado' && !r.firma && !r.obs){
+    falta = 'Pide la firma. Si nadie firmó, toca “No salió nadie” o “No quiso firmar”.';
+    $('firmaDet').open = true; $('obsDet').open = true;
+  }
+  if (falta){ $('ferr').textContent = falta; toast(falta); vibrar(); return; }
+
+  $('save').disabled = true; $('save').textContent = '📍 Tomando ubicación…';   // v6.3: GPS al guardar
+  const ahoraPos = await ubicacionAhora(8000);
+  $('save').disabled = false; $('save').textContent = 'Guardar';
+  if (ahoraPos){ pos = ahoraPos; $('gpsTxt').textContent = '📍 Ubicación lista' + (pos.acc ? ' (±' + Math.round(pos.acc) + ' m)' : ''); }
+  r.lat = pos ? pos.lat : ''; r.lng = pos ? pos.lng : ''; r.acc = pos && pos.acc ? Math.round(pos.acc) : '';
+
+  const dest = actual.fuera ? null : coordsDe(cliente, actual.ruta);
+  if (dest && pos){
+    const d = metros(pos, dest);
+    if (d > cat.distAviso){
+      const txt = d >= 1000 ? (d / 1000).toFixed(1) + ' km' : Math.round(d) + ' m';
+      if (!confirm('Estás a ' + txt + ' de ' + cliente + '.\n¿Seguro que estás en el lugar correcto?')){ vibrar(); return; }
+    }
+  }
+  $('save').disabled = true; $('save').textContent = r.fotoDespues ? 'Subiendo fotos…' : r.foto ? 'Subiendo foto…' : 'Guardando…';
+  if (r.tipo){ const u = mem.get('rsu_ult', {}); u[cliente] = { t: r.tipo, m: r.medida }; mem.set('rsu_ult', u); }
+  marcarHecho(r.ruta, cliente);
+  if (r.asig) roHecho(r.asig, r.estado);   // v6.5
+  let ok = false;
+  await ponerPend(Object.assign({}, r)); borrarBorrador();   // v6.6: primero queda en el teléfono; si se cierra a medio envío, no se pierde
+  try { await srv('guardarServicio', pin, r); ok = true; await quitarPend([r.id]); }
+  catch(e){
+    if (String(e && e.message).indexOf('PIN') >= 0){ toast('El PIN cambió. Vuelve a entrar.'); }
+  }
+  $('save').disabled = false; $('save').textContent = 'Guardar';
+  $('toast').classList.remove('on');
+  $('doneMsg').textContent = cliente + ' · ' + (ok ? 'Ya llegó a la oficina.' : 'Sin señal: quedó en el teléfono y se enviará solo.');
+  const sig = siguientePendiente();
+  $('siguiente').classList.toggle('hide', !sig);
+  $('siguiente').textContent = sig ? 'Siguiente: ' + sig.n : '';
+  $('siguiente').dataset.n = sig ? sig.n : '';
+  $('siguiente').dataset.asig = sig && sig.asig ? sig.asig.id : '';
+  ponerMapa($('comoSig'), sig ? sig.n : '', '📍 Cómo llegar a ' + (sig ? sig.n : ''), sig && sig.asig ? sig.asig.r : undefined);
+  $('aLista').className = sig ? 'btn alt' : 'btn';
+  const fueApoyo = actual.o === 'apoyo';
+  $('otroApoyo').style.display = fueApoyo ? '' : 'none';
+  $('otroApoyo').textContent = fueApoyo ? '🤝 Otro cliente de ' + actual.ruta : '';
+  $('siguiente').classList.toggle('alt', fueApoyo);
+  vibrar();
+  show('vDone');
+  cargarAvance();
+});
+function siguientePendiente(){
+  const ro = roActivos().filter(a => !roEstaHecho(a))[0];   // v6.5: primero los Roll Off asignados
+  if (ro) return { n: ro.n, asig: ro };
+  const hechos = hechosHoy();
+  return clientesRuta().filter(tocaHoy).filter(c => hechos.indexOf(c.n) < 0).sort((a, b) => posOrden(a.n) - posOrden(b.n))[0];
+}
+$('siguiente').addEventListener('click', e => {
+  const a = roActivos().filter(x => x.id === e.target.dataset.asig)[0];
+  if (a) return abrirRO(a);
+  const c = clientesRuta().filter(x => x.n === e.target.dataset.n)[0];
+  if (c) abrirForm({ n: c.n, fuera: false, t: c.t, m: c.m, c: c.c, d: c.d, o: 'hoy' }); else show('vLista');
+});
+$('aLista').addEventListener('click', () => show('vLista'));
+$('tLista').addEventListener('click', () => show('vLista'));
+$('tReg').addEventListener('click', () => show('vReg'));
+
+/* ---------- Alertas de la oficina (v5.4) ---------- */
+let alertaActual = null;
+function revisarAlertas(){
+  if (!pin || !turno || !turno.un) return;
+  srv('alertasParaUnidad', pin, turno.un).then(lista => {
+    const vistas = mem.get('rsu_alertas_vistas', []);
+    const pend = (lista || []).filter(a => !a.vista && vistas.indexOf(a.id) < 0);
+    if (!pend.length){ $('alerta').classList.add('hide'); alertaActual = null; return; }
+    const a = pend[0];
+    if (!alertaActual || alertaActual.id !== a.id) vibrar();
+    alertaActual = a;
+    $('alertaTit').textContent = '⚠ ' + (a.tipo || 'Aviso de la oficina');
+    $('alertaTxt').textContent = a.mensaje;
+    $('alertaHora').textContent = 'Aviso de las ' + a.creada + (pend.length > 1 ? ' · hay ' + pend.length + ' avisos' : '');
+    $('alerta').classList.remove('hide');
+  }).catch(() => {});
+}
+$('alertaOk').addEventListener('click', () => {
+  if (!alertaActual) return;
+  const id = alertaActual.id, vistas = mem.get('rsu_alertas_vistas', []);
+  vistas.push(id); mem.set('rsu_alertas_vistas', vistas.slice(-50));
+  $('alerta').classList.add('hide'); alertaActual = null;
+  srv('marcarAlertaVista', pin, id).catch(() => {});
+  setTimeout(revisarAlertas, 500);
+});
+setInterval(revisarAlertas, 180000);   // v5.8: cada 3 min (y al volver a la app)
+document.addEventListener('visibilitychange', () => { if (!document.hidden) revisarAlertas(); });
+window.addEventListener('online', revisarAlertas);
+
+/* ---------- Roll Off asignado (v6.5) ---------- */
+let asig = mem.get('rsu_ro_lista', { dia: '', lista: [] });
+if (asig.dia !== jornadaHoy()) asig = { dia: '', lista: [] };
+function roActivos(){ return (asig.lista || []).filter(a => a.est !== 'Cancelado'); }
+function roEstaHecho(a){
+  const loc = mem.get('rsu_ro_hechos', {});
+  return a.est === 'Hecho' || a.est === 'No se pudo' || !!loc[a.id];
+}
+function roHecho(id, est){
+  const loc = mem.get('rsu_ro_hechos', {}); loc[id] = est || 'Hecho';
+  const ks = Object.keys(loc); if (ks.length > 80) delete loc[ks[0]];
+  mem.set('rsu_ro_hechos', loc);
+}
+function botonRO(a, nro){
+  const hecho = roEstaHecho(a), loc = mem.get('rsu_ro_hechos', {});
+  const no = a.est === 'No se pudo' || loc[a.id] === 'No recolectado';
+  const det = [a.sv, a.tam, a.nota].filter(Boolean).map(esc).join(' · ');
+  return '<button type="button" class="cli ro' + (hecho ? ' hecho' : '') + '" data-asig="' + esc(a.id) + '">' +
+    (hecho ? '<span class="ic"></span>' : '<span class="nro">' + nro + '</span>') + '<span>' + esc(a.n) +
+    '<small>' + (a.atr ? '<span class="atr">⏰ Pendiente del ' + esc(a.atr) + '</span> · ' : '') + (det || 'Roll Off') +
+    (hecho ? ' · ' + (no ? 'no se pudo' : 'listo' + (a.hora ? ' ' + esc(a.hora) : '')) : '') + '</small></span></button>';
+}
+function pintarRO(){
+  const xs = roActivos(), box = $('roBox');
+  box.classList.toggle('hide', !xs.length);
+  if (!xs.length){ box.innerHTML = ''; return; }
+  const pend = xs.filter(a => !roEstaHecho(a)), ok = xs.filter(roEstaHecho);
+  box.innerHTML = '<div class="sep" style="color:#7a4b00">🚛 Roll Off de hoy · ' + ok.length + ' de ' + xs.length + '</div>' +
+    pend.map((a, i) => botonRO(a, i + 1)).join('') + ok.map(a => botonRO(a, 0)).join('') +
+    (pend.length ? '' : '<div class="empty" style="color:var(--ok);font-weight:700;padding:6px 0 0">¡Terminaste tus Roll Off!</div>');
+}
+function abrirRO(a){
+  const c = (cat.rutas[a.r] || []).filter(x => x.n === a.n)[0] || {};
+  abrirForm({ n: a.n, fuera: false, t: c.t, m: c.m, c: c.c, d: c.d, s: c.s, su: c.su, o: 'asig', ruta: a.r || '', asig: a });
+}
+$('roBox').addEventListener('click', e => {
+  const b = e.target.closest('[data-asig]'); if (!b) return;
+  const a = roActivos().filter(x => x.id === b.dataset.asig)[0]; if (!a) return;
+  if (roEstaHecho(a) && !confirm(a.n + ' ya está registrado.\n¿Registrar otra vez?')) return;
+  abrirRO(a);
+});
+function revisarRO(){
+  if (!pin || !turno || !turno.op) return;
+  srv('misAsignaciones', pin, turno.op).then(res => {
+    const lista = (res && res.lista) || [], hoy = jornadaHoy();
+    const antes = asig.dia === hoy ? (asig.lista || []) : null;
+    if (antes){   // avisar lo que cambió desde la última vez
+      const ya = {}; antes.forEach(a => ya[a.id] = a);
+      const nuevo = {}; lista.forEach(a => nuevo[a.id] = a);
+      const msgs = [];
+      lista.forEach(a => {
+        const v = ya[a.id];
+        if (a.est === 'Cancelado' && v && v.est !== 'Cancelado') msgs.push('❌ Se canceló: ' + a.n);
+        else if (a.est !== 'Cancelado' && (!v || v.est === 'Cancelado')) msgs.push('➕ Nuevo: ' + a.n + (a.sv ? ' (' + a.sv + ')' : ''));
+        else if (v && a.est === 'Pendiente' && ((a.sv || '') !== (v.sv || '') || (a.tam || '') !== (v.tam || '') || (a.nota || '') !== (v.nota || ''))) msgs.push('✏️ Cambió: ' + a.n + ' · ' + [a.sv, a.tam, a.nota].filter(Boolean).join(' · '));
+      });
+      antes.forEach(v => { if (!nuevo[v.id] && v.est === 'Pendiente' && !roEstaHecho(v)) msgs.push('↪ Ya no te toca: ' + v.n); });
+      if (msgs.length){
+        const prev = $('roAviso').classList.contains('hide') ? [] : ($('roAvTxt').dataset.l ? JSON.parse($('roAvTxt').dataset.l) : []);
+        const todas = prev.concat(msgs).slice(-8);
+        $('roAvTxt').dataset.l = JSON.stringify(todas);
+        $('roAvTxt').innerHTML = todas.map(esc).join('<br>');
+        $('roAviso').classList.remove('hide'); vibrar();
+      }
+    }
+    asig = { dia: hoy, lista: lista }; mem.set('rsu_ro_lista', asig);
+    if (!$('vLista').classList.contains('hide')) pintarLista();
+  }).catch(() => {});
+}
+$('roAvOk').addEventListener('click', () => { $('roAviso').classList.add('hide'); $('roAvTxt').dataset.l = ''; show('vLista'); });
+setInterval(revisarRO, 120000);   // cada 2 min (y al volver a la app)
+document.addEventListener('visibilitychange', () => { if (!document.hidden) revisarRO(); });
+window.addEventListener('online', revisarRO);
+
+/* ---------- Pendientes sin señal ---------- */
+/* v7: cada pendiente va en IndexedDB. Si el teléfono no lo permite, se usa localStorage como antes. */
+let colaOk = true;
+async function cargarPend(){
+  try {
+    const viejos = mem.get('rsu_pend', []);   // de una versión que los guardaba en localStorage
+    for (const r of viejos) await db.poner(r);
+    if (viejos.length) localStorage.removeItem('rsu_pend');
+    pending = (await db.todos()).sort((a, b) => String(a.fecha).localeCompare(String(b.fecha)));
+  } catch(e){ colaOk = false; pending = mem.get('rsu_pend', []); }
+  pintarPend();
+}
+async function ponerPend(r){
+  pending.push(r);
+  if (colaOk){ try { await db.poner(r); return pintarPend(); } catch(e){ colaOk = false; } }
+  guardarPend();
+}
+async function quitarPend(ids){
+  if (!ids.length) return;
+  pending = pending.filter(x => ids.indexOf(x.id) < 0);
+  if (colaOk){ try { for (const id of ids) await db.quitar(id); return pintarPend(); } catch(e){ colaOk = false; } }
+  guardarPend();
+}
+function pintarPend(){
+  $('pend').classList.toggle('hide', !pending.length);
+  $('pendTxt').textContent = pending.length + ' registro(s) sin enviar a la oficina.';
+}
+function guardarPend(){   // respaldo con localStorage (solo si IndexedDB falla)
+  if (colaOk) return pintarPend();
+  while (!mem.set('rsu_pend', pending)){
+    const conFoto = pending.find(r => r.fotoDespues) || pending.find(r => r.foto) || pending.find(r => r.firma);
+    if (!conFoto) break;
+    const que = conFoto.fotoDespues ? 'Foto después' : conFoto.foto ? 'Foto' : 'Firma';
+    if (conFoto.fotoDespues) conFoto.fotoDespues = ''; else if (conFoto.foto) conFoto.foto = ''; else conFoto.firma = '';
+    conFoto.obs = (conFoto.obs ? conFoto.obs + ' · ' : '') + que + ' no guardada por falta de espacio en el teléfono';
+  }
+  $('pend').classList.toggle('hide', !pending.length);
+  $('pendTxt').textContent = pending.length + ' registro(s) sin enviar a la oficina.';
+}
+async function sincronizar(){
+  if (enviando || !pending.length || !pin) return;
+  if (navigator.onLine === false) return;
+  enviando = true; const enviados = [];
+  for (const r of pending.slice()){   // v6.6: de uno en uno; al primer error se para y reintenta después
+    try { await srv('guardarServicio', pin, r); enviados.push(r.id); } catch(e){ break; }
+  }
+  const n = enviados.length;
+  try { await quitarPend(enviados); } finally { enviando = false; }
+  if (n) toast(n + ' registro(s) pendientes enviados.');
+}
+$('sync').addEventListener('click', () => sincronizar().then(cargarRegistros));
+window.addEventListener('online', sincronizar);
+setInterval(sincronizar, 60000);
+
+/* ---------- Registros ---------- */
+async function cargarRegistros(){
+  pintarPend();
+  $('regs').innerHTML = '<div class="empty">Cargando registros…</div>';
+  try { registros = await srv('listarServicios', pin, dias); }
+  catch(e){ registros = []; $('regs').innerHTML = '<div class="empty">Sin señal. Los registros se ven cuando haya internet.</div>'; resumen([]); return; }
+  pintarRegs();
+}
+function filtrados(){
+  const q = $('q').value.trim().toLowerCase(), hoy = jornadaHoy();
+  return registros.filter(r => {
+    const d = new Date(String(r.fecha).replace(' ','T'));
+    if (dias === 1 && (isNaN(d) || local(jornadaDe(d)).slice(0,10) !== hoy)) return false;
+    return !q || [r.cliente, r.ruta, r.operador, r.unidad, r.tipo, r.motivo, r.obs, r.recibio].join(' ').toLowerCase().indexOf(q) >= 0;
+  });
+}
+function resumen(rs){
+  const si = rs.filter(r => r.estado === 'Recolectado' || r.estado === 'Colocado');
+  $('sN').textContent = rs.length; $('sOk').textContent = si.length; $('sNo').textContent = rs.length - si.length;
+}
+function pintarRegs(){
+  const rs = filtrados(); resumen(rs);
+  if (!rs.length){ $('regs').innerHTML = '<div class="empty">No hay servicios en este periodo.</div>'; return; }
+  $('regs').innerHTML = rs.map(r => '<div class="item ' + (r.estado === 'Recolectado' || r.estado === 'Colocado' ? '' : 'no') + '">' +
+    '<h3>' + esc(r.cliente || '(sin cliente)') + (r.tipoServicio === 'Extra' ? ' · <span class="meta">Extra</span>' : r.tipoServicio === 'Recuperado' ? ' · <span class="meta">Recupera ' + esc(r.recupera ? diaCorto(r.recupera) : '') + '</span>' : '') + '</h3>' +
+    '<div>' + (r.estado === 'Colocado' ? '<b>Contenedor colocado</b> · ' + esc(r.medida) : r.estado === 'Recolectado' ? esc(r.tipo) + ' · <b>' + esc(num(r.cantidad)) + ' ' + esc(r.medida) + '</b>' + (r.volumen ? ' · <b>' + esc(num(r.volumen)) + ' m³</b>' : '') : '<b>No se pudo:</b> ' + esc(r.motivo)) + '</div>' +
+    '<div class="meta">' + esc(fmt(r.fecha)) + (r.ruta ? ' · ' + esc(r.ruta) : '') + ' · ' + esc(r.operador) + ' · ' + esc(r.unidad) + (r.fotoDespues ? ' · 2 fotos' : r.foto ? ' · con foto' : '') + (r.firma ? ' · firmado' : '') + '</div>' +
+    (r.obs ? '<div class="meta">' + esc(r.obs) + '</div>' : '') + '</div>').join('');
+}
+$('q').addEventListener('input', pintarRegs);
+
+/* ---------- Catálogos ---------- */
+async function cargarCatalogo(){
+  try {
+    const c = await srv('obtenerCatalogos', pin);
+    if (!c) return;
+    cat = normalizar(c); mem.set('rsu_cat', cat);
+    if (typeof c.yo === 'string' && c.yo !== yo){ yo = c.yo; mem.set('rsu_yo', yo); if (yo && turno){ turno.op = yo; mem.set('rsu_turno', turno); $('tOp').textContent = yo; } }
+    if (!$('vLista').classList.contains('hide')) pintarLista();
+    if (!$('vTurno').classList.contains('hide') && !$('pasoBox').classList.contains('hide')) pintarPaso();
+  } catch(e){}
+}
+
+/* ---------- Firma obligatoria o nota (v5.6.2) ---------- */
+function pistasFirma(si){
+  $('firmaReq').textContent = si ? '(pídela siempre)' : '(opcional)';
+  $('obsReq').textContent = si ? '(si nadie firmó, escribe por qué)' : '(opcional)';
+  $('sinFirma').classList.toggle('hide', !si);
+}
+$('sinFirma').addEventListener('click', e => {
+  const b = e.target.closest('[data-nota]'); if (!b) return;
+  const t = b.dataset.nota, o = $('obs');
+  if (o.value.indexOf(t) < 0) o.value = o.value.trim() ? o.value.trim() + '. ' + t : t;
+  $('sinFirma').querySelectorAll('[data-nota]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('ferr').textContent = '';
+});
+/* ---------- Firma ---------- */
+const lienzo = $('firma'), ctx = lienzo.getContext('2d');
+let trazando = false;
+function prepararLienzo(){
+  const dpr = window.devicePixelRatio || 1, b = lienzo.getBoundingClientRect();
+  if (!b.width) return;
+  lienzo.width = Math.round(b.width * dpr); lienzo.height = Math.round(b.height * dpr);
+  ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle = '#fff'; ctx.fillRect(0,0,lienzo.width,lienzo.height);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#111';
+}
+function limpiarFirma(){ firmado = false; lienzo.width = lienzo.width; $('firmaHint').classList.remove('hide'); $('firmaBox').classList.remove('ok'); }
+function punto(e){ const b = lienzo.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }
+lienzo.addEventListener('pointerdown', e => {
+  if (!firmado) prepararLienzo();
+  trazando = true; try { lienzo.setPointerCapture(e.pointerId); } catch(_){}
+  const [x, y] = punto(e); ctx.beginPath(); ctx.moveTo(x, y); e.preventDefault();
+});
+lienzo.addEventListener('pointermove', e => {
+  if (!trazando) return;
+  const [x, y] = punto(e); ctx.lineTo(x, y); ctx.stroke();
+  if (!firmado){ firmado = true; $('firmaHint').classList.add('hide'); $('firmaBox').classList.add('ok'); }
+  e.preventDefault();
+});
+['pointerup','pointercancel','pointerleave'].forEach(t => lienzo.addEventListener(t, () => { trazando = false; }));
+$('borrarFirma').addEventListener('click', limpiarFirma);
+function exportarFirma(){
+  const w = Math.min(600, lienzo.width), h = Math.round(lienzo.height * w / lienzo.width);
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  c.getContext('2d').drawImage(lienzo, 0, 0, w, h);
+  return c.toDataURL('image/png');
+}
+
+/* ---------- Registro a medias (v6.6) ---------- */
+// Si Android cierra Chrome mientras está abierta la cámara, al volver se recupera lo que llevaba.
+function guardarBorrador(){
+  if (!actual || $('vForm').classList.contains('hide')) return;
+  const b = {
+    t: Date.now(), dia: jornadaHoy(), actual: actual, cliTxt: $('clienteTxt').value,
+    estado: pick('estado'), tipo: pick('tipo'), motivo: pick('motivo'), medida: pick('medida'), tserv: pick('tserv'), recup: pick('recup'),
+    modo: modo, visibles: visibles, cuenta: cuenta, cantidad: $('cantidad').value,
+    recibio: $('recibio').value, obs: $('obs').value, firma: firmado ? exportarFirma() : '',
+    foto: fotoData, fotoD: fotoDesp
+  };
+  db.escribir('borrador', b).catch(() => {   // v7: IndexedDB; si falla, localStorage como antes
+    if (!mem.set('rsu_borrador', b)){ b.fotoD = ''; b.firma = ''; if (!mem.set('rsu_borrador', b)){ b.foto = ''; mem.set('rsu_borrador', b); } }
+  });
+}
+function borrarBorrador(){ db.borrar('borrador').catch(() => {}); try { localStorage.removeItem('rsu_borrador'); } catch(e){} }
+let borradorVisto = false;
+async function revisarBorrador(){
+  if (borradorVisto) return; borradorVisto = true;
+  let b = null;
+  try { b = await db.leer('borrador'); } catch(e){}
+  if (!b) b = mem.get('rsu_borrador', null);
+  if (!b || !b.actual) return;
+  if (b.dia !== jornadaHoy() || Date.now() - b.t > 6 * 3600e3){ borrarBorrador(); return; }
+  const nombre = b.actual.fuera ? (b.cliTxt || 'otro cliente') : b.actual.n;
+  if (!confirm('Tenías a medias el registro de ' + nombre + '.\n¿Continuar donde ibas?')){ borrarBorrador(); return; }
+  abrirForm(b.actual);
+  $('clienteTxt').value = b.cliTxt || '';
+  if (b.tserv){ const x = document.querySelector('[data-g="tserv"] [data-v="' + b.tserv + '"]'); if (x) x.click(); }
+  if (b.recup){ if (!document.querySelector('#recChips [data-v="' + b.recup + '"]')) $('recChips').insertAdjacentHTML('beforeend', '<button type="button" class="chip" data-v="' + esc(b.recup) + '" aria-pressed="false">' + esc(diaCorto(b.recup)) + '</button>'); marcar('recup', b.recup); }
+  if (b.estado){ const x = document.querySelector('[data-g="estado"] [data-v="' + b.estado + '"]'); if (x) x.click(); }
+  marcar('tipo', b.tipo || ''); marcar('motivo', b.motivo || '');
+  if (b.medida) marcar('medida', b.medida);
+  modo = b.modo || modo; visibles = b.visibles || visibles; cuenta = b.cuenta || {};
+  pintarTam();
+  $('cantidad').value = b.cantidad || 0;
+  $('recibio').value = b.recibio || ''; $('obs').value = b.obs || '';
+  if (b.recibio || b.firma) $('firmaDet').open = true;
+  if (b.obs) $('obsDet').open = true;
+  fotoData = b.foto || ''; fotoDesp = b.fotoD || '';
+  if (fotoData){ $('prev').src = fotoData; $('prev').style.display = 'block'; }
+  if (fotoDesp){ $('prevD').src = fotoDesp; $('prevD').style.display = 'block'; }
+  textosFoto(fotosDos);
+  if (b.firma){
+    setTimeout(() => {
+      prepararLienzo();
+      const im = new Image();
+      im.onload = () => { const r = lienzo.getBoundingClientRect(); ctx.drawImage(im, 0, 0, r.width, r.height); firmado = true; $('firmaHint').classList.add('hide'); $('firmaBox').classList.add('ok'); };
+      im.src = b.firma;
+    }, 300);
+  }
+  toast('Listo: sigue con ' + nombre + '.');
+}
+
+/* ---------- ¿El teléfono guarda los datos? (v6.6) ---------- */
+async function revisarMemoria(){
+  const k = 'rsu_prueba', v = String(Date.now());
+  let ok = mem.set(k, v) && mem.get(k, '') === v;
+  try { await db.escribir(k, v); ok = ok && (await db.leer(k)) === v; } catch(e){ ok = false; }
+  $('memAviso').classList.toggle('hide', ok);
+  try { if (ok && navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch(e){}   // pide a Chrome no borrar los datos de la app
+  return ok;
+}
+
+/* ---------- Arranque ---------- */
+/* v7: app instalable. El service worker guarda la app en el teléfono para que abra sin internet. */
+let hayVersion = false, instalar = null;
+if ('serviceWorker' in navigator){
+  const yaHabia = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!yaHabia || hayVersion) return;
+    hayVersion = true;   // versión nueva: se recarga al volver a la lista (nunca a medio registro)
+    if (!$('vLista').classList.contains('hide') && !camStream) location.reload();
+  });
+}
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instalar = e; $('instalarBox').classList.remove('hide'); });
+$('instalarBtn').addEventListener('click', async () => {
+  if (!instalar) return;
+  instalar.prompt();
+  try { await instalar.userChoice; } catch(e){}
+  instalar = null; $('instalarBox').classList.add('hide');
+});
+window.addEventListener('appinstalled', () => { $('instalarBox').classList.add('hide'); toast('Listo. Abre la app desde el icono Green Carson.'); });
+
+revisarMemoria();
+cargarPend().then(() => {
+  if (pin) entrar(pin); else { $('vPin').classList.remove('hide'); status('Escribe tu PIN.'); }
+});
+}
 </script>
 </body>
 </html>
