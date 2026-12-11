@@ -1,7 +1,7 @@
 /* Servicios Green Carson · service worker (v7)
    Guarda la app en el teléfono para que abra aunque no haya internet.
    IMPORTANTE: cada vez que cambies index.html, sube también este archivo con VERSION nueva (ej. rsu-7.0.1). */
-const VERSION = 'rsu-7.0.0';
+const VERSION = 'rsu-7.3.0';
 const FUENTES = 'rsu-fuentes';
 const ARCHIVOS = ['./', 'index.html', 'manifest.webmanifest', 'logo.png', 'icon-192.png', 'icon-512.png',
   'icon-maskable-192.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon-32.png'];
