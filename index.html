@@ -117,7 +117,7 @@ summary::-webkit-details-marker{display:none}
 summary::before{content:"＋";margin-right:10px;color:var(--acc)}
 details[open] summary::before{content:"－"}
 details .in{padding:0 14px 14px}
-.firma{position:relative;height:180px;margin-top:10px;border:2px dashed var(--line);border-radius:12px;background:#fff;touch-action:none;overflow:hidden}
+.firma{position:relative;height:210px;margin-top:10px;border:2px dashed var(--line);border-radius:12px;background:#fff;touch-action:none;overflow:hidden}
 .firma canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .firma span{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#9aa1a8;pointer-events:none}
 .firma.ok{border-style:solid;border-color:var(--ok)}
@@ -424,7 +424,7 @@ a{color:var(--acc)}
       <input id="q" type="search" placeholder="Buscar cliente u operador" style="margin-bottom:12px" aria-label="Buscar registros">
       <div id="regs"></div>
       <p style="text-align:center"><button class="btn small alt" id="salir" type="button">Cerrar sesión en este teléfono</button></p>
-      <p class="version">Versión 7.0</p>
+      <p class="version">Versión 7.3</p>
     </section>
   </div>
 </div>
@@ -518,7 +518,8 @@ function normalizar(c){
   c = c || {};
   const rutas = {};
   Object.keys(c.rutas || {}).forEach(r => { rutas[r] = (c.rutas[r] || []).map(x => typeof x === 'string' ? { n: x, d: null } : x); });
-  return { operadores: c.operadores || [], unidades: c.unidades || [], rutas: rutas, corte: c.corte == null ? 6 : Number(c.corte), orden: c.orden || {}, distAviso: Number(c.distAviso) || 300 };
+  return { operadores: c.operadores || [], unidades: c.unidades || [], rutas: rutas, corte: c.corte == null ? 6 : Number(c.corte), orden: c.orden || {}, distAviso: Number(c.distAviso) || 300,
+    base: c.base || { la: 19.029708, lo: -98.270236, r: 500 } };   // v7.1
 }
 
 /* ---------- utilidades ---------- */
@@ -881,12 +882,25 @@ function pintarDiasRec(dias, marcado){
 }
 
 /* ---------- Ubicación del cliente (v5.6) ---------- */
-function coordsDe(nombre, ruta){ const c = ((ruta ? cat.rutas[ruta] : clientesRuta()) || []).filter(x => x.n === nombre)[0]; return c && c.la && c.lo ? { lat: Number(c.la), lng: Number(c.lo) } : null; }
+/* v7.2: si el cliente no tiene ubicación en esa ruta, se busca el mismo cliente en otra ruta ("SKYTEX." = "SKYTEX", "GLOBAL DENIM LODOS" = "GLOBAL DENIM") */
+function nombreBase(n){ return String(n || '').toUpperCase().replace(/\.+$/, '').replace(/\s+(RSU|LODOS|VALORIZABLE|BASURA|ORGANICO|ORGÁNICO)$/, '').replace(/\.+$/, '').trim(); }
+function coordsDe(nombre, ruta){
+  const tiene = x => !!(x && x.la && x.lo);
+  let c = ((ruta ? cat.rutas[ruta] : clientesRuta()) || []).filter(x => x.n === nombre)[0];
+  if (!tiene(c)){
+    const k = nombreBase(nombre);
+    Object.keys(cat.rutas).some(r => { const o = (cat.rutas[r] || []).filter(x => tiene(x) && nombreBase(x.n) === k)[0]; if (o) c = o; return !!o; });
+  }
+  return tiene(c) ? { lat: Number(c.la), lng: Number(c.lo) } : null;
+}
 function enlaceMaps(k){ return 'https://www.google.com/maps/dir/?api=1&destination=' + k.lat + ',' + k.lng + '&travelmode=driving'; }
 function ponerMapa(el, nombre, texto, ruta){
-  const k = nombre ? coordsDe(nombre, ruta) : null;
-  el.classList.toggle('hide', !k);
-  if (k){ el.href = enlaceMaps(k); el.textContent = texto; }
+  el.classList.toggle('hide', !nombre);
+  if (!nombre) return;
+  const k = coordsDe(nombre, ruta);
+  // v7.2: sin ubicación guardada, el botón igual sale y busca el cliente por nombre en Google Maps
+  el.href = k ? enlaceMaps(k) : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(nombreBase(nombre));
+  el.textContent = k ? texto : texto.replace('Cómo llegar', 'Buscar en Maps');
 }
 function metros(a, b){
   const R = 6371000, rad = x => x * Math.PI / 180;
@@ -1176,7 +1190,11 @@ $('save').addEventListener('click', async () => {
   r.lat = pos ? pos.lat : ''; r.lng = pos ? pos.lng : ''; r.acc = pos && pos.acc ? Math.round(pos.acc) : '';
 
   const dest = actual.fuera ? null : coordsDe(cliente, actual.ruta);
-  if (dest && pos){
+  const b = cat.base, pb = b ? { lat: b.la, lng: b.lo } : null;   // v7.1: ¿está en la base y no con el cliente?
+  const enBase = !!(pos && pb && metros(pos, pb) < b.r && !(dest && metros(dest, pb) < b.r));
+  if (enBase){
+    if (!confirm('📍 Estás en la BASE, no con el cliente.\nRegistra cuando estés con ' + cliente + '.\n\n¿Guardar de todos modos?\n(La oficina verá que se registró en la base.)')){ vibrar(); return; }
+  } else if (dest && pos){
     const d = metros(pos, dest);
     if (d > cat.distAviso){
       const txt = d >= 1000 ? (d / 1000).toFixed(1) + ' km' : Math.round(d) + ' m';
@@ -1440,31 +1458,75 @@ $('sinFirma').addEventListener('click', e => {
   $('sinFirma').querySelectorAll('[data-nota]').forEach(x => x.setAttribute('aria-pressed', x === b));
   $('ferr').textContent = '';
 });
-/* ---------- Firma ---------- */
+/* ---------- Firma (v7.3: más resistente) ----------
+   - Si el teléfono no manda bien los toques como "pointer", se usan los toques normales (touch).
+   - Un segundo dedo o la palma apoyada ya no cortan la firma; salirse del cuadro tampoco.
+   - Se dibuja por tramos: firmas largas ya no se ponen lentas en teléfonos sencillos. */
 const lienzo = $('firma'), ctx = lienzo.getContext('2d');
-let trazando = false;
-function prepararLienzo(){
+let trazando = false, dedo = null, ult = null, tamLienzo = '', ultPointer = 0;
+function prepararLienzo(conservar){
   const dpr = window.devicePixelRatio || 1, b = lienzo.getBoundingClientRect();
-  if (!b.width) return;
+  if (!b.width) return false;
+  let copia = null;
+  if (conservar && firmado){ copia = document.createElement('canvas'); copia.width = lienzo.width; copia.height = lienzo.height; copia.getContext('2d').drawImage(lienzo, 0, 0); }
   lienzo.width = Math.round(b.width * dpr); lienzo.height = Math.round(b.height * dpr);
   ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle = '#fff'; ctx.fillRect(0,0,lienzo.width,lienzo.height);
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#111';
+  if (copia) ctx.drawImage(copia, 0, 0, b.width, b.height);
+  ctx.lineWidth = 2.8; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#111'; ctx.fillStyle = '#111';
+  tamLienzo = b.width + 'x' + b.height;
+  return true;
 }
-function limpiarFirma(){ firmado = false; lienzo.width = lienzo.width; $('firmaHint').classList.remove('hide'); $('firmaBox').classList.remove('ok'); }
-function punto(e){ const b = lienzo.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }
-lienzo.addEventListener('pointerdown', e => {
-  if (!firmado) prepararLienzo();
-  trazando = true; try { lienzo.setPointerCapture(e.pointerId); } catch(_){}
-  const [x, y] = punto(e); ctx.beginPath(); ctx.moveTo(x, y); e.preventDefault();
-});
-lienzo.addEventListener('pointermove', e => {
-  if (!trazando) return;
-  const [x, y] = punto(e); ctx.lineTo(x, y); ctx.stroke();
-  if (!firmado){ firmado = true; $('firmaHint').classList.add('hide'); $('firmaBox').classList.add('ok'); }
+function marcarFirmado(){ if (!firmado){ firmado = true; $('firmaHint').classList.add('hide'); $('firmaBox').classList.add('ok'); } }
+function limpiarFirma(){ firmado = false; trazando = false; dedo = null; tamLienzo = ''; lienzo.width = lienzo.width; $('firmaHint').classList.remove('hide'); $('firmaBox').classList.remove('ok'); }
+function punto(cx, cy){ const b = lienzo.getBoundingClientRect(); return [cx - b.left, cy - b.top]; }
+function inicioTrazo(p){
+  const b = lienzo.getBoundingClientRect();
+  if (!firmado || tamLienzo !== b.width + 'x' + b.height) prepararLienzo(true);
+  trazando = true; ult = p;
+  ctx.beginPath(); ctx.arc(p[0], p[1], 1.4, 0, 2 * Math.PI); ctx.fill();
+}
+function sigueTrazo(p){
+  if (!trazando || !ult) return;
+  ctx.beginPath(); ctx.moveTo(ult[0], ult[1]); ctx.lineTo(p[0], p[1]); ctx.stroke();
+  ult = p; marcarFirmado();
+}
+function finTrazo(){ trazando = false; dedo = null; ult = null; }
+if (window.PointerEvent){
+  lienzo.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    if (trazando && dedo !== null && dedo !== e.pointerId) return;   // otro dedo o la palma: se ignora
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    ultPointer = Date.now(); dedo = e.pointerId;
+    try { lienzo.setPointerCapture(e.pointerId); } catch(_){}
+    inicioTrazo(punto(e.clientX, e.clientY));
+  });
+  lienzo.addEventListener('pointermove', e => {
+    if (e.pointerId !== dedo) return;
+    e.preventDefault(); ultPointer = Date.now();
+    const ev = (e.getCoalescedEvents && e.getCoalescedEvents()) || [];
+    (ev.length ? ev : [e]).forEach(p => sigueTrazo(punto(p.clientX, p.clientY)));
+  });
+  ['pointerup','pointercancel'].forEach(t => lienzo.addEventListener(t, e => { if (e.pointerId === dedo) finTrazo(); }));
+}
+// Respaldo con toques normales: solo trabaja si los "pointer" no llegaron
+let toque = null;
+const porPointer = () => Date.now() - ultPointer < 400;
+lienzo.addEventListener('touchstart', e => {
   e.preventDefault();
-});
-['pointerup','pointercancel','pointerleave'].forEach(t => lienzo.addEventListener(t, () => { trazando = false; }));
+  if (porPointer() || toque !== null) return;
+  const t = e.changedTouches[0]; toque = t.identifier;
+  inicioTrazo(punto(t.clientX, t.clientY));
+}, { passive: false });
+lienzo.addEventListener('touchmove', e => {
+  e.preventDefault();
+  if (toque === null || porPointer()) return;
+  Array.prototype.forEach.call(e.changedTouches, t => { if (t.identifier === toque) sigueTrazo(punto(t.clientX, t.clientY)); });
+}, { passive: false });
+['touchend','touchcancel'].forEach(n => lienzo.addEventListener(n, e => {
+  if (toque === null) return;
+  if (Array.prototype.some.call(e.changedTouches, t => t.identifier === toque)){ toque = null; if (!porPointer()) finTrazo(); }
+}));
 $('borrarFirma').addEventListener('click', limpiarFirma);
 function exportarFirma(){
   const w = Math.min(600, lienzo.width), h = Math.round(lienzo.height * w / lienzo.width);
