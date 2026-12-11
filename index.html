@@ -95,6 +95,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 .stepper button{min-height:72px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-size:36px;font-weight:700;line-height:1}
 .stepper input{text-align:center;font-size:34px;font-weight:700;min-height:72px}
 .tams{display:grid;gap:10px}
+.vals{display:grid;gap:8px}
+.val{border:2px solid var(--line);border-radius:14px;background:var(--card);padding:8px}
+.val.on{border-color:var(--acc)}
+.val>.vNom{width:100%;min-height:54px;border:0;background:none;font-size:20px;font-weight:700;text-align:left;display:flex;align-items:center;gap:10px;padding:0 6px}
+.val>.vNom::before{content:'';width:26px;height:26px;border:2px solid var(--line);border-radius:7px;flex:none}
+.val.on>.vNom::before{content:'✓';background:var(--acc);border-color:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
+.vIn{display:grid;gap:8px;padding:4px 4px 6px}
+.vIn .chips .chip{min-height:48px;font-size:17px}
+.vKg{display:flex;align-items:center;gap:8px}
+.vKg input{font-size:26px;font-weight:700;text-align:center;min-height:58px}
+.vKg b{font-size:20px}
+.vTol{display:grid;grid-template-columns:58px 1fr 58px;gap:8px;align-items:center}
+.vTol button{min-height:58px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:30px;font-weight:700}
+.vTol span{text-align:center;font-size:22px;font-weight:700}
+.vSum{font-size:16px;color:var(--soft);margin:6px 0 0}
 .tam{display:grid;grid-template-columns:1fr 52px 46px 52px;gap:6px;align-items:center;padding:8px 10px;border:2px solid var(--line);border-radius:14px;background:var(--card)}
 .tam.on{border-color:var(--ok);background:var(--okbg)}
 .tam b{display:block;font-size:22px;line-height:1.1}
@@ -320,6 +335,12 @@ a{color:var(--acc)}
             <button type="button" class="opt" data-v="Lodos" aria-pressed="false"><span class="ic">🟤</span>Lodos</button>
             <button type="button" class="opt" data-v="Desazolve" aria-pressed="false"><span class="ic">🚰</span>Desazolve</button>
           </div>
+          <div id="valBox" class="hide">   <!-- v7.4: valorizables, como la bitácora -->
+            <span class="lbl"><span id="valTit">¿Qué materiales?</span> <span class="hint">toca cada uno que lleves</span></span>
+            <div id="valList" class="vals"></div>
+            <p class="vSum" id="valSum"></p>
+          </div>
+          <div id="cuantoBox">
           <span class="lbl">¿Cuánto?</span>
           <div class="chips" data-g="medida" id="medBox" style="margin-bottom:12px">
             <button type="button" class="chip" data-v="Contenedores" aria-pressed="false">Contenedores</button>
@@ -347,6 +368,7 @@ a{color:var(--acc)}
               <input id="cantidad" type="number" inputmode="decimal" min="0" step="any" value="0" aria-label="Cantidad">
               <button type="button" id="mas" aria-label="Más">+</button>
             </div>
+          </div>
           </div>
         </div>
 
@@ -424,7 +446,7 @@ a{color:var(--acc)}
       <input id="q" type="search" placeholder="Buscar cliente u operador" style="margin-bottom:12px" aria-label="Buscar registros">
       <div id="regs"></div>
       <p style="text-align:center"><button class="btn small alt" id="salir" type="button">Cerrar sesión en este teléfono</button></p>
-      <p class="version">Versión 7.3</p>
+      <p class="version">Versión 7.5</p>
     </section>
   </div>
 </div>
@@ -841,6 +863,7 @@ function abrirForm(c){
     else aplicarMedida(tA.clase);
     modo = 'tam'; cuenta = {}; cuenta[tA.col] = 1; pintarTam();
   }
+  vals = {}; valsTipo = pick('tipo'); actualizarVal();   // v7.4
   $('recibio').value = ''; $('obs').value = '';
   $('firmaDet').open = false; $('obsDet').open = false;
   limpiarFirma(); pistasFirma(false);
@@ -987,6 +1010,7 @@ document.querySelectorAll('[data-g]').forEach(g => g.addEventListener('click', e
   }
   if (g.dataset.g === 'rango'){ dias = Number(b.dataset.v); cargarRegistros(); }
   if (g.dataset.g === 'medida') aplicarMedida(b.dataset.v);
+  if (g.dataset.g === 'tipo') actualizarVal();   // v7.4
   if (g.dataset.g === 'tserv'){
     const rec = b.dataset.v === 'Recuperado';
     $('recBox').classList.toggle('hide', !rec);
@@ -1148,6 +1172,16 @@ $('save').addEventListener('click', async () => {
     r.estado = 'Colocado';
     if (actual.asig.tam) r.contenedores = { [actual.asig.tam]: 1 };
     if (!fotoData) falta = 'Toma la foto del contenedor ya colocado.';
+  }
+  else if (estado === 'Recolectado' && listaActual()){   // v7.4/v7.5: materiales por tipo (Reciclable, Peligroso)
+    r.tipo = pick('tipo');
+    const v = listaVal(), unis = Object.keys(v.porUni);
+    r.materiales = v.lista;
+    if (!v.lista.length) falta = r.tipo === 'Peligroso' ? 'Toca qué residuo peligroso llevas.' : 'Toca el material que llevas (PET, cartón…).';
+    else if (v.falta) falta = v.falta;
+    else if (v.piezas){ r.contenedores = v.cont; r.cantidad = v.piezas; r.medida = r.tipo === 'Peligroso' ? 'Tambos' : 'Tolva'; }
+    else if (unis.length === 1){ r.cantidad = v.porUni[unis[0]]; r.medida = unis[0] === 'pzas' ? 'Piezas' : unis[0]; }
+    else { r.cantidad = v.lista.length; r.medida = 'Varios'; }
   }
   else if (estado === 'Recolectado'){
     r.tipo = pick('tipo');
@@ -1458,6 +1492,95 @@ $('sinFirma').addEventListener('click', e => {
   $('sinFirma').querySelectorAll('[data-nota]').forEach(x => x.setAttribute('aria-pressed', x === b));
   $('ferr').textContent = '';
 });
+/* ---------- Materiales por tipo (v7.4 valorizables, v7.5 peligrosos) ----------
+   Al elegir Reciclable o Peligroso sale la lista; cada material se anota en su medida. */
+const LISTAS = {
+  'Reciclable': { tit: '¿Qué materiales?', modos: ['kg', 'tolva'],
+    mats: ['PET', 'HDPE', 'Bolsas', 'Cartón', 'Papel', 'Tetrapak', 'Latas', 'Chilero', 'Otro'] },
+  'Peligroso': { tit: '¿Qué residuos peligrosos?', modos: ['kg', 'tambo', 'L', 'pzas'],
+    mats: ['Aceite usado', 'Solventes', 'Pinturas y tintas', 'Anticongelante', 'Estopas y trapos impregnados', 'Sólidos contaminados',
+      'Envases contaminados', 'Filtros de aceite', 'Lámparas', 'Baterías', 'Pilas', 'Tóner y cartuchos', 'Otro peligroso'] }
+};
+const MODOS = {   // número: se escribe; envase: cuántos y de qué tamaño
+  kg: { txt: '⚖️ Kilos', uni: 'kg' }, L: { txt: '💧 Litros', uni: 'L' }, pzas: { txt: '🔢 Piezas', uni: 'pzas' },
+  tolva: { txt: '🚛 Tolva', env: 'tolva', tams: ['Tolva 15 m³', 'Tolva 21 m³', 'Tolva 30 m³', 'Tolva 40 m³'] },
+  tambo: { txt: '🛢️ Tambos', env: 'tambo', tams: ['Tambo 200 L', 'Tambo 70 L', 'Tambo 60 L'] }
+};
+let vals = {}, valsTipo = '';   // { 'PET': { modo: 'kg', num: '35', n: 1, t: '' } }
+function listaActual(){ return LISTAS[pick('tipo')] || null; }
+function actualizarVal(){
+  const L = listaActual(), tipo = pick('tipo');
+  if (tipo !== valsTipo){ if (valsTipo) vals = {}; valsTipo = tipo; }
+  $('valBox').classList.toggle('hide', !L);
+  $('cuantoBox').classList.toggle('hide', !!L);
+  if (L){ $('valTit').textContent = L.tit; pintarVal(); }
+}
+const plural = (n, env) => n + ' ' + env + (n > 1 ? 's' : '');
+const tamCorto = t => t.replace('Tolva ', '').replace('Tambo ', '');
+function pintarVal(){
+  const L = listaActual(); if (!L) return;
+  $('valList').innerHTML = L.mats.map(m => {
+    const v = vals[m], nom = '<button type="button" class="vNom" data-a="on" aria-pressed="' + !!v + '">' + esc(m) + '</button>';
+    if (!v) return '<div class="val" data-m="' + esc(m) + '">' + nom + '</div>';
+    const M = MODOS[v.modo];
+    const chips = L.modos.length > 1 ? '<div class="chips">' + L.modos.map(k => '<button type="button" class="chip" data-a="modo" data-k="' + k + '" aria-pressed="' + (k === v.modo) + '">' + MODOS[k].txt + '</button>').join('') + '</div>' : '';
+    const dato = M.env
+      ? '<div class="vTol"><button type="button" data-a="menos" aria-label="Menos">−</button><span>' + plural(v.n || 1, M.env) + '</span><button type="button" data-a="mas" aria-label="Más">+</button></div>' +
+        '<div class="chips">' + M.tams.map(t => '<button type="button" class="chip" data-a="tam" data-t="' + t + '" aria-pressed="' + (v.t === t) + '">' + tamCorto(t) + '</button>').join('') + '</div>'
+      : '<div class="vKg"><input type="number" inputmode="decimal" min="0" step="any" placeholder="0" value="' + esc(v.num || '') + '" aria-label="' + esc(M.uni + ' de ' + m) + '"><b>' + M.uni + '</b></div>';
+    return '<div class="val on" data-m="' + esc(m) + '">' + nom + '<div class="vIn">' + chips + dato + '</div></div>';
+  }).join('');
+  resumenVal();
+}
+function resumenVal(){
+  const v = listaVal();
+  $('valSum').textContent = v.lista.length ? 'Llevas: ' + v.lista.map(x => x.m + ' ' + (x.env ? plural(x.n, x.env) + (x.tam ? ' de ' + tamCorto(x.tam) : '') : x.cant + ' ' + x.uni)).join(' · ') : '';
+}
+function listaVal(){
+  const L = listaActual(), lista = [], cont = {}, porUni = {};
+  let piezas = 0, falta = '';
+  (L ? L.mats : []).forEach(m => {
+    const v = vals[m]; if (!v) return;
+    const M = MODOS[v.modo];
+    if (M.env){
+      const n = Math.max(1, Number(v.n) || 1);
+      lista.push({ m: m, env: M.env, n: n, tam: v.t || '' });
+      if (!v.t){ if (!falta) falta = 'Toca el tamaño ' + (M.env === 'tolva' ? 'de la tolva' : 'del tambo') + ' de ' + m + '.'; }
+      else { cont[v.t] = (cont[v.t] || 0) + n; piezas += n; }
+    } else {
+      const c = Math.round((parseFloat(String(v.num).replace(',', '.')) || 0) * 10) / 10;
+      lista.push({ m: m, cant: c, uni: M.uni });
+      if (!(c > 0)){ if (!falta) falta = 'Escribe ' + (M.uni === 'kg' ? 'los kilos' : M.uni === 'L' ? 'los litros' : 'las piezas') + ' de ' + m + '.'; }
+      else porUni[M.uni] = Math.round(((porUni[M.uni] || 0) + c) * 10) / 10;
+    }
+  });
+  return { lista: lista, cont: cont, piezas: piezas, porUni: porUni, falta: falta };
+}
+$('valList').addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const m = b.closest('.val').dataset.m, a = b.dataset.a, L = listaActual(); if (!L) return;
+  if (a === 'on'){
+    if (vals[m]) delete vals[m];
+    else {   // Roll Off o cliente que normalmente va en tolva/tambos: ya viene en esa medida
+      const ta = actual && actual.asig && MODOS.tolva.tams.indexOf(actual.asig.tam) >= 0 ? actual.asig.tam : '';
+      let modo = L.modos[0];
+      if (L.modos.indexOf('tolva') >= 0 && (ta || (actual && actual.m === 'Tolva'))) modo = 'tolva';
+      if (L.modos.indexOf('tambo') >= 0 && actual && actual.m === 'Tambos') modo = 'tambo';
+      vals[m] = { modo: modo, num: '', n: 1, t: modo === 'tolva' ? ta : '' };
+    }
+  }
+  else if (a === 'modo'){ vals[m].modo = b.dataset.k; vals[m].t = ''; }
+  else if (a === 'mas') vals[m].n = Math.min(50, (vals[m].n || 1) + 1);
+  else if (a === 'menos') vals[m].n = Math.max(1, (vals[m].n || 1) - 1);
+  else if (a === 'tam') vals[m].t = b.dataset.t;
+  pintarVal();
+  if ((a === 'on' && vals[m]) || a === 'modo'){ const i = document.querySelector('.val[data-m="' + m + '"] input'); if (i) i.focus(); }
+});
+$('valList').addEventListener('input', e => {
+  if (e.target.tagName !== 'INPUT') return;
+  const m = e.target.closest('.val').dataset.m; if (vals[m]){ vals[m].num = e.target.value; resumenVal(); }
+});
+
 /* ---------- Firma (v7.3: más resistente) ----------
    - Si el teléfono no manda bien los toques como "pointer", se usan los toques normales (touch).
    - Un segundo dedo o la palma apoyada ya no cortan la firma; salirse del cuadro tampoco.
@@ -1542,7 +1665,7 @@ function guardarBorrador(){
   const b = {
     t: Date.now(), dia: jornadaHoy(), actual: actual, cliTxt: $('clienteTxt').value,
     estado: pick('estado'), tipo: pick('tipo'), motivo: pick('motivo'), medida: pick('medida'), tserv: pick('tserv'), recup: pick('recup'),
-    modo: modo, visibles: visibles, cuenta: cuenta, cantidad: $('cantidad').value,
+    modo: modo, visibles: visibles, cuenta: cuenta, cantidad: $('cantidad').value, vals: vals,
     recibio: $('recibio').value, obs: $('obs').value, firma: firmado ? exportarFirma() : '',
     foto: fotoData, fotoD: fotoDesp
   };
@@ -1567,6 +1690,7 @@ async function revisarBorrador(){
   if (b.recup){ if (!document.querySelector('#recChips [data-v="' + b.recup + '"]')) $('recChips').insertAdjacentHTML('beforeend', '<button type="button" class="chip" data-v="' + esc(b.recup) + '" aria-pressed="false">' + esc(diaCorto(b.recup)) + '</button>'); marcar('recup', b.recup); }
   if (b.estado){ const x = document.querySelector('[data-g="estado"] [data-v="' + b.estado + '"]'); if (x) x.click(); }
   marcar('tipo', b.tipo || ''); marcar('motivo', b.motivo || '');
+  valsTipo = b.tipo || ''; vals = b.vals || {}; actualizarVal();   // v7.4
   if (b.medida) marcar('medida', b.medida);
   modo = b.modo || modo; visibles = b.visibles || visibles; cuenta = b.cuenta || {};
   pintarTam();
